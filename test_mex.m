@@ -6,9 +6,14 @@ if force_rebuild || ~isfile(fullfile("bin", "mex_solver." + mexext))
     mex -R2018a src/codeC/mex_solver.c src/codeC/model.c -Isrc/codeC -outdir bin
 end
 
+gpx2table; % collects the gpx clean data
+
 % Parcours test (40 km, 1500 m D+)
-distances = [15000; 10000; 15000];
-slopes    = [0.10;   0.00; -0.10];
+
+slopes    = Table.slope_percent / 100           % divide by 100 since slopes we're actually using are fractions
+distances = step * ones(height(Table), 1)       % every segment is 'step' m long
+% /!\ /!\ /!\ /!\ /!\ ON A VRMT BESOIN DE DISTANCES ? SACHANT QUE CEST UN
+% TABLEAU [10, 10, 10, 10, 10, ...] ?
 
 % Profil coureur
 runner.mass            = 70.0;
@@ -30,6 +35,8 @@ I_opt_pct = zeros(n_cases, 1);
 G_fin_g   = zeros(n_cases, 1);
 limite    = strings(n_cases, 1);
 
+tables = cell(n_cases, 1); % a cell array can contain any types (here, tables)
+
 for k = 1:n_cases
     runner.Rin_h = Rin_list(k);
     [I_k, t_k, G_fin_k, prof_k] = mex_solver(distances, slopes, runner);
@@ -38,6 +45,10 @@ for k = 1:n_cases
     I_opt_pct(k) = round(100 * I_k, 1);
     G_fin_g(k)   = round(G_fin_k, 1);
     limite(k)    = string(prof_k.limiting_factor);
+
+    % tables required for plots
+    tables{k} = table(prof_k.cum_dist_m, prof_k.cum_time_s, prof_k.speed_ms, prof_k.is_walking, prof_k.local_intensity, prof_k.glycogen_g, ...
+        'VariableNames', {'CumDist_m','CumTime_s','Speed_ms', 'Walking','Intensity','Glycogen_g'});
 end
 
 T = table(Rin_list, temps_str, I_opt_pct, G_fin_g, limite, ...

@@ -6,9 +6,8 @@
 
 %%%%%%%%%%%%%% Parameters %%%%%%%%%%%%%%
 
-gpxFile = 'track.gpx';
-csvFile = 'slopes.csv';
-step = 10; % spacing between points [m]
+gpxFile = fullfile("data", "raw_track_data", "track.gpx");
+step = 15; % spacing between points [m]
 
 %%%%%%%%%%%%%% 1st step : Read the GPX file %%%%%%%%%%%%%%
 
@@ -30,8 +29,6 @@ segment = (1:numel(slope))'; %
 
 %%%%%%%%%%%%%% 5th step : Write the CSV %%%%%%%%%%%%%%
 Table = table(segment, slope, 'VariableNames', {'segment', 'slope_percent'});
-writetable(Table, csvFile);
-
 
 
 %%%%%%%%%%%%%% LOCAL FUNCTIONS %%%%%%%%%%%%%%%
