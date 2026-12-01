@@ -8,23 +8,20 @@ end
 
 gpx2table; % collects the gpx clean data
 
-% Parcours test (40 km, 1500 m D+)
-
-slopes    = Table.slope_percent / 100           % divide by 100 since slopes we're actually using are fractions
-distances = step * ones(height(Table), 1)       % every segment is 'step' m long
-% /!\ /!\ /!\ /!\ /!\ ON A VRMT BESOIN DE DISTANCES ? SACHANT QUE CEST UN
-% TABLEAU [10, 10, 10, 10, 10, ...] ?
+% Définition du parcours
+slopes    = Table.slope_percent / 100;          % divide by 100 since slopes we're actually using are fractions
+distances = step * ones(height(Table), 1);      % every segment is 'step' m long
 
 % Profil coureur
 runner.mass            = 70.0;
-runner.vma             = 17.0;
-runner.G0              = 300.0;   % ou Rapoport : 100 + runner.mass * 0.214 * 20
-runner.endurance_index = -7.5;    % -5/-6 : tres endurant | -7/-8 : entraine | -9/-10 : peu endurant
-runner.Rmax_h          = 90.0;    % 60 : glucose seul | 90 : mix glucose + fructose [g/h]
+runner.vma             = 22.857;
+runner.G0              = 300.0;    % ou Rapoport : 100 + runner.mass * 0.214 * 20
+runner.endurance_index = -7.5;     % -5/-6 : tres endurant | -7/-8 : entraine | -9/-10 : peu endurant
+runner.Rmax_h          = 90.0;     % 60 : glucose seul | 90 : mix glucose + fructose [g/h]
 runner.v_downhill_max  = 14.0/3.6; % 0 = desactive | ex. 18/3.6 pour brider a 18 km/h [m/s]
-                                  % 10 km/h pour amateur, 12 km/h pour
-                                  % entrainé, 14 km/h pour élite (déduit de
-                                  % test_downhill
+                                   % 10 km/h pour amateur, 12 km/h pour
+                                   % entrainé, 14 km/h pour élite (déduit de
+                                   % test_downhill
 
 % Comparaison des strategies glucidiques
 Rin_list  = [0; 30; 60; 90];
