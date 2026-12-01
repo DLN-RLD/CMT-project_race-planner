@@ -2,14 +2,12 @@
 
 ## Project Description
 
-Describe the purpose of the program.
 This repository is part of a semester project from the ENG-270 course, teached at EPFL. Its purpose is to optimize, for a given GPS track and a given runner, the pacing strategy, such that the total race time is minimized, while the runner never runs out of their glycogen reserves.
 
 ### Input files
 
-Note : All the input files can be found in "data".
-
 As input, the program requires the .gpx file of the studied track. In order for the program to run, the file must contain the latitude, longitude, as well as the altitude coordinates of the different gps points.
+Note : All the input files can be found in "data".
 
 ### Output files
 
