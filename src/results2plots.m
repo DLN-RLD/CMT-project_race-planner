@@ -1,34 +1,16 @@
-addpath('test_mex');
-test_mex; % imports the variables from test_mex.m
-
 close all;
-
-addpath("bin");
-if ~isfile(fullfile("bin", "mex_solver." + mexext))
-    mex -R2018a src/codeC/mex_solver.c src/codeC/model.c -Isrc/codeC -outdir bin
-end
 
 % ---------- Setup our "base" runner ----------
 base_runner = runner;
 base_runner.Rin_h = 0;
 
 %%%%%%%%%%%% FIGURE 1 : Evaluating the model %%%%%%%%%%%%%
-
-% ---------- Glycogen stock vs time: one run per intake strategy ----------
-Rin_list = 0:30:90;                         % intake strategies (g/h): 0, 30, 60, 90
-profs = cell(size(Rin_list));
-for k = 1:numel(Rin_list)
-    current_runner = base_runner;  current_runner.Rin_h = Rin_list(k);
-    [~, ~, ~, profs{k}] = mex_solver(distances, slopes, current_runner);
-end
-
-% ---------- Plot ----------
 figure(1);
 hold on
 colors = parula(numel(Rin_list));            % one color per strategy
 for k = 1:numel(Rin_list)
-    plot(profs{k}.cum_time_s/3600, profs{k}.glycogen_g, 'Color', colors(k, :), 'LineWidth', 1.5, ...
-        'DisplayName', sprintf('%g g/h', Rin_list(k))); % sprintf() returns a list of all the intake strategies, followed by the string "g/h".
+    plot(tables_for_plots{k}.CumTime_s/3600, tables_for_plots{k}.Glycogen_g, 'Color', colors(k, :), 'LineWidth', 1.5, ...
+        'DisplayName', sprintf('%g g/h', Rin_list(k)));
 end
 yline(base_runner.G0, 'k:', 'G0');           % starting stock
 yline(0, 'k--');                             % empty stock
@@ -100,7 +82,7 @@ tiledlayout(3, 1, 'TileSpacing', 'compact', 'Padding', 'compact');   % 2 columns
 % Glycogen vs distance, one curve per intake
 nexttile; hold on
 for k = 1:numel(Rin_list)
-    plot(profs{k}.cum_dist_m/1000, profs{k}.glycogen_g, '-', 'LineWidth', 1.5, ...
+    plot(tables_for_plots{k}.CumDist_m/1000, tables_for_plots{k}.Glycogen_g, '-', 'LineWidth', 1.5, ...
         'DisplayName', sprintf('Rin = %g g/h', Rin_list(k)));
 end
 xlabel('Distance (km)'); ylabel('Glycogen (g)'); legend('Location', 'best'); grid on
@@ -108,7 +90,7 @@ xlabel('Distance (km)'); ylabel('Glycogen (g)'); legend('Location', 'best'); gri
 % Glycogen vs time, one curve per intake
 nexttile; hold on
 for k = 1:numel(Rin_list)
-    plot(profs{k}.cum_time_s/3600, profs{k}.glycogen_g, '-', 'LineWidth', 1.5, ...
+    plot(tables_for_plots{k}.CumTime_s/3600, tables_for_plots{k}.Glycogen_g, '-', 'LineWidth', 1.5, ...
         'DisplayName', sprintf('Rin = %g g/h', Rin_list(k)));
 end
 xlabel('Time (h)'); ylabel('Glycogen (g)'); legend('Location', 'best'); grid on
@@ -128,11 +110,9 @@ xlabel('Distance (km)'); ylabel('Pace (min/km)'); legend('Location', 'best'); gr
 slope_list = (-0.30:0.01:0.40)';                 % slopes as fractions (-30% ... +40%)
 seg_len    = 100;                                % short segment (m), so fatigue stays negligible
 v_ms   = zeros(size(slope_list));
-v_walk = false(size(slope_list));
 for k = 1:numel(slope_list)
     [~, ~, ~, p] = mex_solver(seg_len, slope_list(k), base_runner);
     v_ms(k)   = p.speed_ms(1);
-    v_walk(k) = p.is_walking(1) > 0.5;
 end
 v_kmh = v_ms * 3.6;
 pace_min_km = 60 ./ v_kmh;                       % min/km
@@ -142,19 +122,15 @@ tiledlayout(2, 1, 'TileSpacing', 'compact', 'Padding', 'compact');
 
 % Speed vs slope
 nexttile; hold on
-plot(slope_list*100, v_kmh, 'b-', 'LineWidth', 1.5, 'DisplayName', 'Fresh runner (model)');
-plot(slope_list(v_walk)*100, v_kmh(v_walk), 'r.', 'MarkerSize', 14, 'DisplayName', 'Walking');
-scatter(slopes*100, speed_kmh, 12, [0.5 0.5 0.5], 'filled', 'MarkerFaceAlpha', 0.4, ...
-    'DisplayName', 'Segments of your course');
+grid on
+plot(slope_list*100, v_kmh, 'b-', 'LineWidth', 1.5);
 xline(0, 'k:');
 xlabel('Slope (%)'); ylabel('Speed (km/h)');
-legend('Location', 'best'); grid on
 title('Speed to hold at each slope');
 
 % Pace vs slope (easier to use while running)
 nexttile; hold on
 plot(slope_list*100, pace_min_km, 'b-', 'LineWidth', 1.5);
-plot(slope_list(v_walk)*100, pace_min_km(v_walk), 'r.', 'MarkerSize', 14);
 xline(0, 'k:');
 xlabel('Slope (%)'); ylabel('Pace (min/km)'); grid on
 
