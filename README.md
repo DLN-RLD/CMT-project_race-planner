@@ -34,10 +34,8 @@ Describe how the program should be executed. Ideally, it will be automated to on
 ## Contributors
 
 List the authors of the code.
-<a href="https://github.com/OWNER/REPO/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=OWNER/REPO" />
-</a>
-
+<!-- readme: collaborators -start -->
+<!-- readme: collaborators -end -->
 ## Acknowledgments
 
 ### Data sources
