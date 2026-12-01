@@ -1,3 +1,4 @@
+addpath('test_mex');
 test_mex; % imports the variables from test_mex.m
 
 close all;
@@ -9,96 +10,72 @@ end
 
 % ---------- Setup our "base" runner ----------
 base_runner = runner;
-base_runner.Rin_h = 0
+base_runner.Rin_h = 0;
 
-%%%%%%%%%%%% FIGURE 1 %%%%%%%%%%%%%
+%%%%%%%%%%%% FIGURE 1 : Evaluating the model %%%%%%%%%%%%%
 
-% ---------- Glycogen intake strategy vs total time ----------
-Rin_list = [0 30 60 90 120];
-t_Rin = zeros(size(Rin_list));
+% ---------- Glycogen stock vs time: one run per intake strategy ----------
+Rin_list = 0:30:90;                         % intake strategies (g/h): 0, 30, 60, 90
+profs = cell(size(Rin_list));
 for k = 1:numel(Rin_list)
-    current_runner = base_runner;
-    current_runner.Rin_h = Rin_list(k);
-    [~, t_Rin(k), ~, ~] = mex_solver(distances, slopes, current_runner);
+    current_runner = base_runner;  current_runner.Rin_h = Rin_list(k);
+    [~, ~, ~, profs{k}] = mex_solver(distances, slopes, current_runner);
 end
 
-% ---------- Body mass vs total time ----------
-mass_list = [55 60 65 70 75 80 85 90 95 100];
-t_mass = zeros(size(mass_list));
-for k = 1:numel(mass_list)
-    current_runner = base_runner;  current_runner.mass = mass_list(k);
-    [~, t_mass(k), ~, ~] = mex_solver(distances, slopes, current_runner);
+% ---------- Plot ----------
+figure(1);
+hold on
+colors = parula(numel(Rin_list));            % one color per strategy
+for k = 1:numel(Rin_list)
+    plot(profs{k}.cum_time_s/3600, profs{k}.glycogen_g, 'Color', colors(k, :), 'LineWidth', 1.5, ...
+        'DisplayName', sprintf('%g g/h', Rin_list(k))); % sprintf() returns a list of all the intake strategies, followed by the string "g/h".
+end
+yline(base_runner.G0, 'k:', 'G0');           % starting stock
+yline(0, 'k--');                             % empty stock
+xlabel('Time (h)'); ylabel('Glycogen stock (g)');
+legend('Location', 'eastoutside'); grid on
+title('Glycogen stock for each carbohydrate intake strategy');
+hold off
+
+%%%%%%%%%%%% FIGURE 2 : Comparing the parameters %%%%%%%%%%%%%
+course_scale = 1;       % 1 = the course as it is; try 5 for a long race, where glycogen can become limiting
+pct_list     = -30:10:30;                                        % change applied to each parameter (%)
+
+% Reference runner: every parameter must have a non-zero value
+ref = base_runner;
+ref.Rin_h = 80;                                                  % a base of 0 cannot vary by a percentage
+if ~isfield(ref, 'endurance_index'), ref.endurance_index = -7.5;   end   % check DEFAULT_ENDURANCE_INDEX in model.h
+
+pnames = {'mass', 'vma', 'G0', 'Rin_h', 'endurance_index'};
+
+[~, t_ref] = mex_solver(distances * course_scale, slopes, ref);
+ratio = zeros(numel(pnames), numel(pct_list));                   % new time / reference time
+for p = 1:numel(pnames)
+    for j = 1:numel(pct_list)
+        current_runner = ref;
+        current_runner.(pnames{p}) = ref.(pnames{p}) * (1 + pct_list(j)/100);
+        [~, t_new] = mex_solver(distances * course_scale, slopes, current_runner);
+        ratio(p, j) = t_new / t_ref;
+    end
 end
 
-% ---------- vma vs total time ----------
-vma_list = [10 12 14 16 18 20 22 24];
-t_vma = zeros(size(vma_list));
-for k = 1:numel(vma_list)
-    current_runner = base_runner;
-    current_runner.vma = vma_list(k);
-    [~, t_vma(k), ~, ~] = mex_solver(distances, slopes, current_runner);
+figure(2);
+hold on
+for p = 1:numel(pnames)
+    plot(pct_list, ratio(p, :), 'o-', 'LineWidth', 1.5, 'DisplayName', pnames{p});
 end
+xline(0, 'k:');
+yline(1, 'k:');
+xticks(pct_list); xticklabels(compose('%+g%%', pct_list));
+xlabel('Change of the parameter (%)'); ylabel('New time / reference time');
+legend('Location', 'eastoutside', 'Interpreter', 'none'); grid on
+title(sprintf('Effect of each parameter on the total time (reference time: %s)', ...
+    string(duration(0, 0, round(t_ref)))));
+hold off
 
-% ---------- G0 vs total time ----------
-G0_list = [200 300 400 500 600];
-t_G0 = zeros(size(G0_list));
-for k = 1:numel(G0_list)
-    current_runner = base_runner;
-    current_runner.G0 = G0_list(k);
-    [~, t_G0(k), ~, ~] = mex_solver(distances, slopes, current_runner);
-end
+%%%%%%%%%%%% FIGURE 3 : Information for the runner (race planner) %%%%%%%%%%%%%
 
-% ---------- Fatigue rate vs total time ----------
-fat_list = [0 0.0005 0.001 0.0015 0.002 0.003];
-t_fat = zeros(size(fat_list));
-for k = 1:numel(fat_list)
-    current_runner = base_runner;  current_runner.fatigue_rate = fat_list(k);
-    [~, t_fat(k), ~, ~] = mex_solver(distances, slopes, current_runner);
-end
-
-% ---------- endurance_index vs total time ----------
-end_list = [-12 -10 -7.5 -5 -3];
-t_end = zeros(size(end_list));
-for k = 1:numel(end_list)
-    current_runner = base_runner;  current_runner.endurance_index = end_list(k);
-    [~, t_end(k), ~, ~] = mex_solver(distances, slopes, current_runner);
-end
-
-% ---------- terrain_factor vs total time ----------
-ter_list = [1.00 1.05 1.10 1.15 1.20];
-t_ter = zeros(size(ter_list));
-for k = 1:numel(ter_list)
-    current_runner = base_runner;  current_runner.terrain_factor = ter_list(k);
-    [~, t_ter(k), ~, ~] = mex_solver(distances, slopes, current_runner);
-end
-
-% ---------- height vs total time ----------
-hgt_list = [1.60 1.65 1.70 1.75 1.80 1.85 1.90];
-t_hgt = zeros(size(hgt_list));
-for k = 1:numel(hgt_list)
-    current_runner = base_runner;  current_runner.height = hgt_list(k);
-    [~, t_hgt(k), ~, ~] = mex_solver(distances, slopes, current_runner);
-end
-
-% ---------- Plot figure 1 ----------
-figure('WindowState', 'maximized');
-tiledlayout(4, 2, 'TileSpacing', 'compact', 'Padding', 'compact');   % 2 columns = wide panels
-
-nexttile; make_plot(Rin_list,  t_Rin/3600,  'Carbohydrate intake (g/h)', 'Total time (h)');
-nexttile; make_plot(mass_list, t_mass/3600, 'Body mass (kg)',            'Total time (h)');
-nexttile; make_plot(vma_list,  t_vma/3600,  'vma (km/h)',                'Total time (h)');
-nexttile; make_plot(G0_list,   t_G0/3600,   'Initial glycogen G0 (g)',   'Total time (h)');
-nexttile; make_plot(fat_list,  t_fat/3600,  'Fatigue rate',              'Total time (h)');
-nexttile; make_plot(end_list,  t_end/3600,  'Endurance index',           'Total time (h)');
-nexttile; make_plot(ter_list,  t_ter/3600,  'Terrain technicity factor', 'Total time (h)');
-nexttile; make_plot(hgt_list,  t_hgt/3600,  'Height (m)',                'Total time (h)');
-
-
-% -----------------------------------------------------------------------------
-% -----------------------------------------------------------------------------
-
-
-% ---------- Data for figure 2 ----------
+% ---------- Data for figure 3 ----------
 [~, ~, ~, prof] = mex_solver(distances, slopes, base_runner);
 
 x0        = [0; cumsum(distances)] / 1000;      % segment edges (km), n+1 values
@@ -116,36 +93,14 @@ pace      = seg_time ./ (distances/1000) / 60;  % pace (min/km)
 xs = reshape([x0(1:end-1)'; x0(2:end)'], [], 1);
 ys = reshape([walk; walk], [], 1);              % 0 or 1, same length as xs
 
-% Passage times (shown in the command window)
-passage = table(prof.cum_dist_m/1000, duration(0, 0, round(prof.cum_time_s)), ...
-    duration(0, 0, round(seg_time)), pace, ...
-    'VariableNames', {'CumDist_km', 'CumTime', 'SegTime', 'Pace_min_km'});
-disp(head(passage, 10));
-
-% ---------- Figure 2: detailed profile of the reference course ----------
-figure('WindowState', 'maximized');
-tiledlayout(4, 2, 'TileSpacing', 'compact', 'Padding', 'compact');   % 2 columns = wide panels
-
-% Altitude and speed
-nexttile;
-yyaxis left
-plot(x0, alt, 'LineWidth', 1.5); ylabel('Altitude (m)');
-yyaxis right
-stairs(x0, [speed_kmh; speed_kmh(end)], 'LineWidth', 1.5); ylabel('Speed (km/h)');
-xlabel('Distance (km)'); grid on
-
-% Slope and speed
-nexttile;
-yyaxis left
-stairs(x0, [slopes; slopes(end)] * 100, 'LineWidth', 1.5); ylabel('Slope (%)');
-yyaxis right
-stairs(x0, [speed_kmh; speed_kmh(end)], 'LineWidth', 1.5); ylabel('Speed (km/h)');
-xlabel('Distance (km)'); grid on
+% ---------- Figure 3 : detailed profile of the reference course ----------
+figure(3);
+tiledlayout(3, 1, 'TileSpacing', 'compact', 'Padding', 'compact');   % 2 columns = wide panels
 
 % Glycogen vs distance, one curve per intake
 nexttile; hold on
 for k = 1:numel(Rin_list)
-    plot(profs{k}.cum_dist_m/1000, profs{k}.glycogen_g, 'o-', 'LineWidth', 1.5, ...
+    plot(profs{k}.cum_dist_m/1000, profs{k}.glycogen_g, '-', 'LineWidth', 1.5, ...
         'DisplayName', sprintf('Rin = %g g/h', Rin_list(k)));
 end
 xlabel('Distance (km)'); ylabel('Glycogen (g)'); legend('Location', 'best'); grid on
@@ -153,31 +108,55 @@ xlabel('Distance (km)'); ylabel('Glycogen (g)'); legend('Location', 'best'); gri
 % Glycogen vs time, one curve per intake
 nexttile; hold on
 for k = 1:numel(Rin_list)
-    plot(profs{k}.cum_time_s/3600, profs{k}.glycogen_g, 'o-', 'LineWidth', 1.5, ...
+    plot(profs{k}.cum_time_s/3600, profs{k}.glycogen_g, '-', 'LineWidth', 1.5, ...
         'DisplayName', sprintf('Rin = %g g/h', Rin_list(k)));
 end
 xlabel('Time (h)'); ylabel('Glycogen (g)'); legend('Location', 'best'); grid on
 
 % Walking zones (red) on the speed profile
 nexttile; hold on
-stairs(x0, [speed_kmh; speed_kmh(end)], 'LineWidth', 1.5, 'DisplayName', 'Speed');
+stairs(x0, [pace; pace(end)], 'LineWidth', 1.5, 'DisplayName', 'Pace (min/km)');
 yl = ylim;
 area(xs, yl(1) + ys * (yl(2) - yl(1)), yl(1), 'FaceColor', 'r', 'FaceAlpha', 0.15, ...
     'EdgeColor', 'none', 'DisplayName', 'Walking');
 ylim(yl);
-xlabel('Distance (km)'); ylabel('Speed (km/h)'); legend('Location', 'best'); grid on
+xlabel('Distance (km)'); ylabel('Pace (min/km)'); legend('Location', 'best'); grid on
 
-% Passage times: pace per segment and cumulative time
-nexttile;
-yyaxis left
-stairs(x0, [pace; pace(end)], 'LineWidth', 1.5); ylabel('Pace (min/km)');
-yyaxis right
-plot(prof.cum_dist_m/1000, prof.cum_time_s/3600, 'o-', 'LineWidth', 1.5); ylabel('Cumulative time (h)');
-xlabel('Distance (km)'); grid on
+%%%%%%%%%%%% FIGURE 4 : Speed vs slope %%%%%%%%%%%%%
 
+% ---------- Clean curve: one short segment per slope, runner is fresh ----------
+slope_list = (-0.30:0.01:0.40)';                 % slopes as fractions (-30% ... +40%)
+seg_len    = 100;                                % short segment (m), so fatigue stays negligible
+v_ms   = zeros(size(slope_list));
+v_walk = false(size(slope_list));
+for k = 1:numel(slope_list)
+    [~, ~, ~, p] = mex_solver(seg_len, slope_list(k), base_runner);
+    v_ms(k)   = p.speed_ms(1);
+    v_walk(k) = p.is_walking(1) > 0.5;
+end
+v_kmh = v_ms * 3.6;
+pace_min_km = 60 ./ v_kmh;                       % min/km
 
+figure(4);
+tiledlayout(2, 1, 'TileSpacing', 'compact', 'Padding', 'compact');
 
+% Speed vs slope
+nexttile; hold on
+plot(slope_list*100, v_kmh, 'b-', 'LineWidth', 1.5, 'DisplayName', 'Fresh runner (model)');
+plot(slope_list(v_walk)*100, v_kmh(v_walk), 'r.', 'MarkerSize', 14, 'DisplayName', 'Walking');
+scatter(slopes*100, speed_kmh, 12, [0.5 0.5 0.5], 'filled', 'MarkerFaceAlpha', 0.4, ...
+    'DisplayName', 'Segments of your course');
+xline(0, 'k:');
+xlabel('Slope (%)'); ylabel('Speed (km/h)');
+legend('Location', 'best'); grid on
+title('Speed to hold at each slope');
 
+% Pace vs slope (easier to use while running)
+nexttile; hold on
+plot(slope_list*100, pace_min_km, 'b-', 'LineWidth', 1.5);
+plot(slope_list(v_walk)*100, pace_min_km(v_walk), 'r.', 'MarkerSize', 14);
+xline(0, 'k:');
+xlabel('Slope (%)'); ylabel('Pace (min/km)'); grid on
 
 
 
