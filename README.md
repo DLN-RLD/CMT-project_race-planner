@@ -34,8 +34,11 @@ Describe how the program should be executed. Ideally, it will be automated to on
 ## Contributors
 
 List the authors of the code.
-<!-- readme: collaborators -start -->
-<!-- readme: collaborators -end -->
+<a href="https://github.com/DLN-RLD/CMT-project_race-planner/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=DLN-RLD/CMT-project_race-planner" alt="contrib.rocks image" />
+</a>
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 ## Acknowledgments
 
 ### Data sources
