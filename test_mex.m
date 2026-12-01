@@ -9,8 +9,8 @@ end
 gpx2table; % collects the gpx clean data
 
 % Définition du parcours
-slopes    = Table.slope_percent / 100;          % divide by 100 since slopes we're actually using are fractions
-distances = step * ones(height(Table), 1);      % every segment is 'step' m long
+slopes    = clean_table.slopes;          % divide by 100 since slopes we're actually using are fractions
+distances = clean_table.distances;      % every segment is 'step' m long
 
 % Profil coureur
 runner.mass            = 70.0;
