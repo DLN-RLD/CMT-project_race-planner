@@ -1,12 +1,6 @@
-% GPX to CSV of slopes between points placed every "step" meters 
-% Output columns: segment (1 to n-1), slope_percent
-
-% /!\ REMARK : All the local functions are placed at the end of the script for better readability.
-
-
 %%%%%%%%%%%%%% Parameters %%%%%%%%%%%%%%
 
-gpxFile = fullfile("data", "track.gpx");
+gpxFile = fullfile('data', 'track.gpx');
 step = 15; % spacing between points [m]
 
 %%%%%%%%%%%%%% 1st step : Read the GPX file %%%%%%%%%%%%%%

@@ -46,4 +46,3 @@ end
 
 T = table(Rin_list, temps_str, I_opt_pct, G_fin_g, limite, ...
     'VariableNames', {'Rin_g_h', 'Temps', 'I_opt_pct', 'G_final_g', 'Limite'});
-disp(T);
