@@ -1,12 +1,6 @@
-% GPX to CSV of slopes between points placed every "step" meters 
-% Output columns: segment (1 to n-1), slope_percent
-
-% /!\ REMARK : All the local functions are placed at the end of the script for better readability.
-
-
 %%%%%%%%%%%%%% Parameters %%%%%%%%%%%%%%
 
-gpxFile = fullfile("data", "track.gpx");
+gpxFile = fullfile('data', 'track.gpx');
 step = 15; % spacing between points [m]
 
 %%%%%%%%%%%%%% 1st step : Read the GPX file %%%%%%%%%%%%%%
@@ -30,7 +24,7 @@ segment = (1:numel(slope))'; %
 %%%%%%%%%%%%%% 5th step : Write the table %%%%%%%%%%%%%%
 raw_table = table(segment, slope, 'VariableNames', {'segment', 'slope_percent'});
 clean_table = table(raw_table.slope_percent / 100, ...
-    step * ones(height(raw_table), 1), 'VariableNames', {'slopes', 'distances'}); % gives the slopes as fractions and the distances in m
+    step * ones(height(raw_table), 1), 'VariableNames', {'slopes', 'distances'}) % gives the slopes as fractions and the distances in m
 
 
 
