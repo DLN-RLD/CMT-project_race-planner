@@ -10,11 +10,11 @@ distances = clean_table.distances;
 
 % Profil coureur
 runner.mass            = 70.0;
-runner.vma             = 17.0;
+runner.vma             = 22.0;
 runner.G0              = 300.0;   % ou Rapoport : 100 + runner.mass * 0.214 * 20
-runner.endurance_index = -7.5;    % -5/-6 : tres endurant | -7/-8 : entraine | -9/-10 : peu endurant
+runner.endurance_index = -5.5;    % -5/-6 : tres endurant | -7/-8 : entraine | -9/-10 : peu endurant
 runner.Rmax_h          = 90.0;    % 60 : glucose seul | 90 : mix glucose + fructose [g/h]
-runner.v_downhill_max  = 14.0/3.6; % 0 = desactive | ex. 18/3.6 pour brider a 18 km/h [m/s]
+runner.v_downhill_max  = 0; % 0 = desactive | ex. 18/3.6 pour brider a 18 km/h [m/s]
                                   % 10 km/h pour amateur, 12 km/h pour
                                   % entrainé, 14 km/h pour élite (déduit de
                                   % test_downhill)

@@ -24,7 +24,7 @@ segment = (1:numel(slope))'; %
 %%%%%%%%%%%%%% 5th step : Write the table %%%%%%%%%%%%%%
 raw_table = table(segment, slope, 'VariableNames', {'segment', 'slope_percent'});
 clean_table = table(raw_table.slope_percent / 100, ...
-    step * ones(height(raw_table), 1), 'VariableNames', {'slopes', 'distances'}); % gives the slopes as fractions and the distances in m
+    step * ones(height(raw_table), 1), 'VariableNames', {'slopes', 'distances'}) % gives the slopes as fractions and the distances in m
 
 
 
