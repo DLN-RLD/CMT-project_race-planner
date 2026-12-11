@@ -29,8 +29,7 @@ void mexFunction(int nlhs, mxArray *plhs[],
     r.mass            = get_struct_scalar(prhs[2], "mass",            0.0, 1);
     r.G0              = get_struct_scalar(prhs[2], "G0",              0.0, 1);
     r.Rin_h           = get_struct_scalar(prhs[2], "Rin_h",           0.0, 1);
-    r.vma             = get_struct_scalar(prhs[2], "vma",             0.0, 0);
-    r.vo2max          = get_struct_scalar(prhs[2], "vo2max",          0.0, 0);
+    r.vma             = get_struct_scalar(prhs[2], "vma",             0.0, 1);
     r.endurance_index = get_struct_scalar(prhs[2], "endurance_index", DEFAULT_ENDURANCE_INDEX, 0);
     r.Rmax_h          = get_struct_scalar(prhs[2], "Rmax_h",          DEFAULT_RMAX_MIX,        0);
     r.v_downhill_max  = get_struct_scalar(prhs[2], "v_downhill_max",  0.0,                     0);
