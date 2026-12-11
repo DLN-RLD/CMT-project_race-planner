@@ -52,7 +52,7 @@ void mexFunction(int nlhs, mxArray *plhs[],
     }
     if (compute_M_max(r) <= 0.0) {
         mexErrMsgIdAndTxt("TrailSolver:invalidAerobicCapacity",
-                          "Provide a valid vma (> 0) or vo2max (> 0) in runner struct.");
+                          "Provide a valid vma (> 0) in runner struct.");
     }
 
     Segment *course = mxMalloc(n * sizeof(Segment));

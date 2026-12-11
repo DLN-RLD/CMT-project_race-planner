@@ -172,11 +172,12 @@ void simulate_course(Runner r, const Segment course[], int n_segments,
         double I_k   = st.M_actual / M_max;
         double fc    = rapoport_cho_fraction(I_k);
 
+        /* Glycogen consumption */
         double R_out = (r.mass * st.M_actual * fc) / GLYCOGEN_ENERGY;
 
         t_acc     += dt;
         d_acc     += course[k].distance;
-        G_current += (R_exo - R_out) * dt;
+        G_current += (R_exo - R_out) * dt; /* Update glycogen store */
 
         if (G_current > r.G0)      G_current = r.G0;
         if (G_current < G_min_val) G_min_val = G_current;

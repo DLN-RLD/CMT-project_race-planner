@@ -124,4 +124,8 @@ M_ref = 4.43 + 1.51 * v_ref  + 0.37 * v_ref^2;
 % Relative intensity and inversion of Peronnet & Thibault (1989)
 I_ref = M_ref / M_max;
 E     = 100.0 * (I_ref - 1.0) / log(ref_time_s / T_map);
+if E < -12 || E > -3
+    warning('Unrealistic E = %.2f: check VMA vs reference race.', E); 
+end
+
 end
