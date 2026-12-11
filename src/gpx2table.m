@@ -1,6 +1,6 @@
 %%%%%%%%%%%%%% Parameters %%%%%%%%%%%%%%
 
-gpxFile = fullfile('data', 'track.gpx');
+gpxFile = fullfile('data', 'BlueRidge.gpx');
 step = 15; % spacing between points [m]
 
 %%%%%%%%%%%%%% 1st step : Read the GPX file %%%%%%%%%%%%%%

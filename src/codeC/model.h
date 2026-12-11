@@ -1,13 +1,11 @@
 #ifndef MODEL_H
 #define MODEL_H
 
-/* --- Locomotion constants (Looney et al., 2019 & 2026) --- */
-#define MAX_SLOPE               0.45    /* RE3 & LCDA validated slope domain [-45%, +45%] [-] */
-#define RE3_INTERCEPT           4.43    /* RE3 running metabolic rate intercept [W/kg] */
-#define LCDA_STANDING_M         1.44    /* LCDA standing metabolic rate at v = 0 [W/kg] */
+/* RE3 & LCDA validated slope domain [-45%, +45%] [-] */
+#define MAX_SLOPE               0.45    /* (Looney et al., 2019 & 2026) --- */
+#define LCDA_STANDING_M         1.44    /* LCDA standing metabolic power [W/kg] (Looney et al., 2019, Eq. 1) */
 
 /* --- Bioenergetic & glycogen constants (Rapoport, 2010; Jeukendrup, 2014) --- */
-#define O2_ENERGY_EQ            20.92   /* Caloric equivalent of O2 at RER ~ 1.0 (5.0 kcal/L) [J/mL O2] */
 #define GLYCOGEN_ENERGY         16736.0 /* Energy released per gram of glycogen (4.0 kcal/g) [J/g] */
 #define WALL_THRESHOLD          0.0     /* Depletion of accessible glycogen pool (Rapoport, 2010) [-] */
 #define DEFAULT_RMAX_GLUCOSE    60.0    /* Exogenous oxidation cap: glucose only, SGLT1 [g/h] */
@@ -37,7 +35,6 @@ typedef struct {
 typedef struct {
     double mass;             /* Body mass [kg] */
     double vma;              /* Maximal Aerobic Speed (set to 0 if unknown) [km/h] */
-    double vo2max;           /* VO2max (set to 0 if unknown) [mL/(kg*min)] */
     double endurance_index;  /* Peronnet & Thibault endurance index E (< 0) [-] */
     double G0;               /* Initial accessible glycogen: liver + leg muscles [g] */
     double Rin_h;            /* Exogenous carbohydrate intake rate [g/h] */

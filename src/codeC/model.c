@@ -18,45 +18,44 @@ static double clamp_slope(double slope) {
 /* Layer 1: Elemental published equations                                    */
 /* ========================================================================= */
 
-/* Gross maximal aerobic metabolic power [W/kg] */
+/* Gross maximal aerobic metabolic power M_max [W/kg]
+ * Evaluated on flat terrain (G = 0) at VMA via RE3 (Looney, Hoogkamer & Kram, 2026)
+ */
 double compute_M_max(Runner r) {
-    if (r.vo2max > 0.0) {
-        return (r.vo2max * O2_ENERGY_EQ) / 60.0;
-    }
-    if (r.vma > 0.0) {
-        double vma_ms = r.vma / 3.6;
-        return re3_run_power(vma_ms, 0.0);
-    }
-    return 0.0;
+    return re3_run_power(r.vma / 3.6, 0.0);
 }
 
-/* RE3 running gross metabolic power [W/kg] (Looney, Hoogkamer & Kram, 2025/2026) */
+/* RE3 running gross metabolic power [W/kg] (Looney, Hoogkamer & Kram, 2026) */
 double re3_run_power(double speed_ms, double slope) {
-    slope = clamp_slope(slope);
+    double S = speed_ms;
+    double G = clamp_slope(slope);
 
-    double G_pct = 100.0 * slope;
-    double grade_coeff = 30.43 * slope * (1.0 - pow(1.133, 1.0 - pow(1.056, G_pct + 43.0)));
-    return RE3_INTERCEPT + (1.51 + grade_coeff) * speed_ms + 0.37 * speed_ms * speed_ms;
+    return 4.43
+         + 1.51 * S
+         + 0.37 * S * S
+         + 30.43 * S * G * (1.0 - pow(1.133, 1.0 - pow(1.056, 100.0 * G + 43.0)));
 }
-
-/* LCDA walking gross metabolic power [W/kg] (Looney et al., 2019) */
+/* LCDA walking gross metabolic power [W/kg] (Looney et al., 2019, Eq. 3) */
 double lcda_walk_power(double speed_ms, double slope) {
-    slope = clamp_slope(slope);
+    double S = speed_ms;
+    double G = 100.0 * clamp_slope(slope); /* Grade in percent [%] */
 
-    double G_pct = 100.0 * slope;
-    double v2 = speed_ms * speed_ms;
-    double v4 = v2 * v2;
-    double grade_term = 0.34 * speed_ms * G_pct * (1.0 - pow(1.05, 1.0 - pow(1.1, G_pct + 32.0)));
-    return LCDA_STANDING_M + 1.94 * pow(speed_ms, 0.43) + 0.24 * v4 + grade_term;
+    return 1.44
+         + 1.94 * pow(S, 0.43)
+         + 0.24 * S * S * S * S
+         + 0.34 * S * G * (1.0 - pow(1.05, 1.0 - pow(1.1, G + 32.0)));
 }
 
-/* Carbohydrate oxidation fraction f_c(I) [-] (Rapoport, 2010 / Romijn et al., 1993) */
+
+/* Carbohydrate oxidation fraction f_c(I) [-]
+ * Derived from Romijn et al. (1993) RER at 25%, 65%, 85% VO2max (0.73, 0.83, 0.91)
+ * using Rapoport (2010) stochiometry 
+ */
 double rapoport_cho_fraction(double I_gross) {
-    /* Romijn et al. (1993) reference points at 25%, 65%, 85%, and 100% VO2max */
-    double I1 = 0.25, F1 = 0.11;
-    double I2 = 0.65, F2 = 0.52;
-    double I3 = 0.85, F3 = 0.77;
-    double I4 = 1.00, F4 = 1.00;
+    double I1 = 0.25, F1 = 0.13; /* RER = 0.73 -> 0.1324 */
+    double I2 = 0.65, F2 = 0.49; /* RER = 0.83 -> 0.4867 */
+    double I3 = 0.85, F3 = 0.74; /* RER = 0.91 -> 0.7408 */
+    double I4 = 1.00, F4 = 1.00; /* RER = 1.00 -> 1.0000 */
 
     if (I_gross <= 0.0) return 0.0;
     if (I_gross <= I1)  return F1 * (I_gross / I1);
@@ -198,7 +197,7 @@ void simulate_course(Runner r, const Segment course[], int n_segments,
 }
 
 double solve_I_glyc(Runner r, const Segment course[], int n_segments, double M_max) {
-    double I_min = (LCDA_STANDING_M / M_max) + 0.01;
+    double I_min = (LCDA_STANDING_M / M_max) + 0.01; 
     double G_floor   = WALL_THRESHOLD * r.G0;
     double g_min_tmp = 0.0;
 
