@@ -11,14 +11,14 @@ distances = clean_table.distances;
 
 
 % Profil coureur
-runner.mass            = 50.7; % [kg]
-runner.vma             = 16.8; % [km/h]
+runner.mass            = 65; % [kg]
+runner.vma             = 17.5; % [km/h]
 runner.G0              = compute_G0(runner.mass,1); %Inputs:
                                                     % mass          - Runner body mass [kg] (> 0)
                                                     % loading_level - Carbohydrate loading level in [0, 1] (default: 0)
                                                     %       0 = normal diet (rho_l = 195, rho_m = 80 kcal/kg)
                                                     %       1 = maximal supercompensation (rho_l = 360, rho_m = 144 kcal/kg)
-runner.endurance_index = compute_endurance_index(runner.vma, 10000, 41*60 + 30); % VMA [km/h], dist [m], temps [s]
+runner.endurance_index = compute_endurance_index(runner.vma, 21000, 88*60); % VMA [km/h], dist [m], temps [s]
 runner.Rmax_h          = 90.0;    % 60 : glucose seul | 90 : mix glucose + fructose [g/h]
 runner.v_downhill_max  = 0; % 0 = desactive | ex. 18/3.6 pour brider a 18 km/h [m/s]
                                   % 10 km/h pour amateur, 12 km/h pour

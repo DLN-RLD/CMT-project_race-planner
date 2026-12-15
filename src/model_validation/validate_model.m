@@ -1,11 +1,3 @@
-%% validate_model.m
-% Compare le temps prédit par le modèle avec le temps réel de 30 coureurs.
-% Pour chaque groupe de courses, puis pour tous les coureurs ensemble, on calcule :
-%   - l'erreur moyenne (montre si le modèle se trompe toujours dans le même sens)
-%   - l'erreur absolue moyenne (montre de combien on se trompe à chaque fois)
-%   - un test de Student (H0 : l'erreur moyenne vaut 0), avec alpha = 5 %
-% Il suffit d'ouvrir ce fichier dans MATLAB et de cliquer sur Run.
-
 clear; clc; close all;
 
 %% 1. Aller dans le dossier du projet (deux dossiers au-dessus de ce fichier)
