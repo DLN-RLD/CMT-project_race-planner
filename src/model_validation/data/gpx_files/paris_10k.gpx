@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<gpx xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd" version="1.1" creator="VisuGPX - https://www.visugpx.com">
+  <metadata>
+    <name>Paris 10KM</name>
+  </metadata>
+  <trk>
+    <name><![CDATA[Paris 9KM]]></name>
+    <trkseg>
+      <trkpt lat="48.89355" lon="2.31169">
+        <ele>38.8</ele>
+      </trkpt>
+      <trkpt lat="48.8899" lon="2.30394">
+        <ele>41.4</ele>
+      </trkpt>
+      <trkpt lat="48.88733" lon="2.30472">
+        <ele>48.8</ele>
+      </trkpt>
+      <trkpt lat="48.87474" lon="2.31997">
+        <ele>45.7</ele>
+      </trkpt>
+      <trkpt lat="48.86921" lon="2.32386">
+        <ele>45.2</ele>
+      </trkpt>
+      <trkpt lat="48.86665" lon="2.32204">
+        <ele>39.4</ele>
+      </trkpt>
+      <trkpt lat="48.86695" lon="2.3207">
+        <ele>41.3</ele>
+      </trkpt>
+      <trkpt lat="48.86607" lon="2.31992">
+        <ele>34.9</ele>
+      </trkpt>
+      <trkpt lat="48.86913" lon="2.31017">
+        <ele>42.2</ele>
+      </trkpt>
+      <trkpt lat="48.87307" lon="2.31001">
+        <ele>45.2</ele>
+      </trkpt>
+      <trkpt lat="48.8743" lon="2.30706">
+        <ele>53</ele>
+      </trkpt>
+      <trkpt lat="48.87482" lon="2.30558">
+        <ele>53.1</ele>
+      </trkpt>
+      <trkpt lat="48.8765" lon="2.30163">
+        <ele>64.1</ele>
+      </trkpt>
+      <trkpt lat="48.87709" lon="2.30025">
+        <ele>61.8</ele>
+      </trkpt>
+      <trkpt lat="48.87774" lon="2.29803">
+        <ele>50.7</ele>
+      </trkpt>
+      <trkpt lat="48.88004" lon="2.28813">
+        <ele>46</ele>
+      </trkpt>
+      <trkpt lat="48.88493" lon="2.29722">
+        <ele>41.3</ele>
+      </trkpt>
+      <trkpt lat="48.88635" lon="2.30057">
+        <ele>48.3</ele>
+      </trkpt>
+      <trkpt lat="48.88727" lon="2.30475">
+        <ele>49</ele>
+      </trkpt>
+      <trkpt lat="48.88777" lon="2.30928">
+        <ele>49.5</ele>
+      </trkpt>
+      <trkpt lat="48.88784" lon="2.31101">
+        <ele>43.6</ele>
+      </trkpt>
+      <trkpt lat="48.88779" lon="2.31177">
+        <ele>44</ele>
+      </trkpt>
+      <trkpt lat="48.88773" lon="2.3124">
+        <ele>46</ele>
+      </trkpt>
+      <trkpt lat="48.88761" lon="2.31296">
+        <ele>45.1</ele>
+      </trkpt>
+      <trkpt lat="48.88735" lon="2.31416">
+        <ele>48.7</ele>
+      </trkpt>
+      <trkpt lat="48.88793" lon="2.315">
+        <ele>44.6</ele>
+      </trkpt>
+      <trkpt lat="48.89156" lon="2.31845">
+        <ele>43</ele>
+      </trkpt>
+      <trkpt lat="48.89343" lon="2.31518">
+        <ele>37.5</ele>
+      </trkpt>
+    </trkseg>
+  </trk>
+</gpx>
