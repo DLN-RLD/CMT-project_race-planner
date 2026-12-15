@@ -1,0 +1,7 @@
+Groupe,n,Erreur_moyenne,Erreur_abs_moyenne,t_obs,t_crit,p,Conclusion
+Montée courte,6,2.99,5.73,0.84,2.57,0.437,pas de biais détecté
+Plat court,6,2.1,3.39,1.25,2.57,0.268,pas de biais détecté
+Plat long,6,-11.16,11.16,-5.84,2.57,0.002,biais significatif
+Montée longue,6,-11.53,12.56,-2.23,2.57,0.076,pas de biais détecté
+Descente longue,6,-7.84,7.84,-3.1,2.57,0.027,biais significatif
+Tous,30,-5.09,8.14,-2.85,2.05,0.008,biais significatif
