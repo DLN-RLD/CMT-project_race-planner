@@ -5,7 +5,7 @@ cd(fileparts(mfilename('fullpath')));   % on est maintenant dans : CMT-project_r
 cd ..                                   % on est maintenant dans : CMT-project_race-planner/src
 cd ..                                   % on est maintenant dans : CMT-project_race-planner (le dossier du projet)
 addpath('src', 'bin');
-dossier = 'src/model_validation/data';  % contient races.csv et gpx_files
+dossier = 'data/validation';            % contient races.csv et gpx_files
 
 %% 2. Parameters
 alpha = 0.05;            % seuil du test de Student (5 %)
@@ -129,9 +129,15 @@ Stats = table(noms, nb, round(moy, 2), round(moy_abs, 2), round(t_stat, 2), roun
 disp('Erreurs par groupe (en %), test de Student avec H0 : erreur moyenne = 0')
 disp(Stats)
 
+if exist('results/validation', 'dir') == 0
+    mkdir('results/validation');
+end
+writetable(Resultats, 'results/validation/resultats_par_coureur.csv');
+writetable(Stats, 'results/validation/statistiques_par_groupe.csv');
+
 %% 7. Graphiques
-if exist('results', 'dir') == 0
-    mkdir('results');
+if exist('results/validation', 'dir') == 0
+    mkdir('results/validation');
 end
 
 % Figure 1 : erreur de chaque coureur
@@ -143,7 +149,7 @@ set(gca, 'XTick', 1:n, 'XTickLabel', T.runner, 'XTickLabelRotation', 60);
 ylabel('Erreur sur le temps [%] (> 0 : modèle trop lent)');
 title('Erreur pour chaque coureur');
 grid on;
-saveas(f1, 'results/validation_erreur_par_coureur.png');
+saveas(f1, 'results/validation/validation_erreur_par_coureur.png');
 
 % Figure 2 : erreur moyenne et erreur absolue moyenne de chaque groupe
 f2 = figure;
@@ -158,4 +164,4 @@ ylabel('Erreur [%]');
 legend('Erreur moyenne (avec intervalle à 95 %)', 'Erreur absolue moyenne');
 title('Erreur pour chaque groupe');
 grid on;
-saveas(f2, 'results/validation_erreur_par_groupe.png');
+saveas(f2, 'results/validation/validation_erreur_par_groupe.png');
