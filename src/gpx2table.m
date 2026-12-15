@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%% Parameters %%%%%%%%%%%%%%
 
 if exist('gpxFile', 'var') == 0
-    gpxFile = fullfile('data', 'BlueRidge.gpx');
+    gpxFile = fullfile('data', 'race.gpx');
 end
 step = 15; % spacing between points [m]
 

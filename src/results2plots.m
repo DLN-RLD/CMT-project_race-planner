@@ -59,44 +59,17 @@ hold off
 
 % ---------- Data for figure 3 ----------
 [~, ~, ~, prof] = mex_solver(distances, slopes, base_runner);
-
 x0        = [0; cumsum(distances)] / 1000;      % segment edges (km), n+1 values
-if exist('altR', 'var')
-    alt = altR;                                 % absolute altitude from the GPX (m), n+1 values
-else
-    alt = [0; cumsum(distances .* slopes)];     % relative altitude rebuilt from the slopes (m)
-end
-speed_kmh = prof.speed_ms * 3.6;                % per segment, n values
 walk      = prof.is_walking(:)' > 0.5;          % row vector, true = walking
 seg_time  = diff([0; prof.cum_time_s]);         % duration of each segment (s)
 pace      = seg_time ./ (distances/1000) / 60;  % pace (min/km)
-
 % Coordinates used to shade the walking segments
 xs = reshape([x0(1:end-1)'; x0(2:end)'], [], 1);
 ys = reshape([walk; walk], [], 1);              % 0 or 1, same length as xs
 
 % ---------- Figure 3 : detailed profile of the reference course ----------
 figure(3);
-tiledlayout(3, 1, 'TileSpacing', 'compact', 'Padding', 'compact');   % 2 columns = wide panels
-
-% Glycogen vs distance, one curve per intake
-nexttile; hold on
-for k = 1:numel(Rin_list)
-    plot(tables_for_plots{k}.CumDist_m/1000, tables_for_plots{k}.Glycogen_g, '-', 'LineWidth', 1.5, ...
-        'DisplayName', sprintf('Rin = %g g/h', Rin_list(k)));
-end
-xlabel('Distance (km)'); ylabel('Glycogen (g)'); legend('Location', 'best'); grid on
-
-% Glycogen vs time, one curve per intake
-nexttile; hold on
-for k = 1:numel(Rin_list)
-    plot(tables_for_plots{k}.CumTime_s/3600, tables_for_plots{k}.Glycogen_g, '-', 'LineWidth', 1.5, ...
-        'DisplayName', sprintf('Rin = %g g/h', Rin_list(k)));
-end
-xlabel('Time (h)'); ylabel('Glycogen (g)'); legend('Location', 'best'); grid on
-
-% Walking zones (red) on the speed profile
-nexttile; hold on
+hold on
 stairs(x0, [pace; pace(end)], 'LineWidth', 1.5, 'DisplayName', 'Pace (min/km)');
 yl = ylim;
 area(xs, yl(1) + ys * (yl(2) - yl(1)), yl(1), 'FaceColor', 'r', 'FaceAlpha', 0.15, ...
