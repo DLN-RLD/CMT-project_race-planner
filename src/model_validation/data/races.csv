@@ -14,15 +14,15 @@ Kenenisa Bekele,Great Ireland Run (10 km),ireland_10k,Plat court,1669,24.0,56,So
 Guillaume Ruel,100 km de la Somme,somme_100k,Plat long,24168,21.6,57.6,Estimé,Record plat,1,data/gpx/somme_100k.gpx
 Stéphanie Gicquel,100 km de la Somme,somme_100k,Plat long,28193,16.8,50.7,Estimé,Record plat,1,data/gpx/somme_100k.gpx
 Camille Chaigneau,100 km de la Somme,somme_100k,Plat long,26938,18.7,50.7,Estimé,Record plat,1,data/gpx/somme_100k.gpx
-Esteban Vacelet,100 km de la Somme,somme_100k,Plat long,22473,23.2,57.6,Estimé,Estimation circulaire,0,data/gpx/somme_100k.gpx
-Aleksandr Sorokin,100 km de Vilnius,vilnius_100k,Plat long,21935,23.8,72,Sourcé (2021),Estimation circulaire,0,data/gpx/vilnius_100k.gpx
+Jason Pointeau,100 km de Steenwerck 2026,steenwerck_100k,Plat long,23021,22.1,57.6,Estimé,"Record plat (semi 1:03:21, Bordeaux, nov. 2025)",1,data/gpx/steenwerck_100k.gpx
+Justin Dourlens,100 km de Steenwerck 2026,steenwerck_100k,Plat long,23081,21.2,68,Sourcé,"Record plat (marathon 2:18:28, Valence, déc. 2023)",1,data/gpx/steenwerck_100k.gpx
 Haruki Okayama,Championnats du monde IAU 100 km Bernau 2022,iau100k_bernau_2022,Plat long,22330,21.1,57.6,Estimé,Record plat (10 000 m en 30:08.44 en nov. 2021),1,data/gpx/iau100k_bernau_2022.gpx
 Matt Carpenter,Pikes Peak Ascent,pikes_peak_ascent,Montée longue,7266,25.2,55.8,Sourcé,VO2max publiée,1,data/gpx/pikes_peak_ascent.gpx
 Rémi Bonnet,Pikes Peak Ascent,pikes_peak_ascent,Montée longue,7220,25.5,57.6,Estimé,VO2max publiée (prudence : conditions de test),1,data/gpx/pikes_peak_ascent.gpx
 Kim Dobson,Pikes Peak Ascent,pikes_peak_ascent,Montée longue,8698,17.5,50.7,Estimé,Record plat,1,data/gpx/pikes_peak_ascent.gpx
-Sammy Schu,Ultra-Marathon Zermatt,zermatt_ultra,Montée longue,14471,22.3,57.6,Estimé,Défaut : moyenne du tableau (non sourcée),0,data/gpx/zermatt_ultra.gpx
-Pierre-André Ramuz,Ultra-Marathon Zermatt,zermatt_ultra,Montée longue,14494,22.3,57.6,Estimé,Défaut : moyenne du tableau (non sourcée),0,data/gpx/zermatt_ultra.gpx
-Simone Hegner,Ultra-Marathon Zermatt,zermatt_ultra,Montée longue,16368,18.8,50.7,Estimé,Défaut : moyenne du tableau (non sourcée),0,data/gpx/zermatt_ultra.gpx
+Jack White,Jungfrau-Marathon 2026,jungfrau_marathon,Montée longue,11307,21.2,57.6,Estimé,"Record plat (5000 m en 14:26.59, juin 2024)",1,data/gpx/jungfrau_marathon.gpx
+Erik Hille,Jungfrau-Marathon 2026,jungfrau_marathon,Montée longue,11377,21.9,57.6,Estimé,"Record plat (semi 1:03:46, Barcelone, fév. 2026)",1,data/gpx/jungfrau_marathon.gpx
+Laura Hottenrott,Jungfrau-Marathon 2026,jungfrau_marathon,Montée longue,12056,19.9,50.7,Estimé,"Record plat (semi 1:10:49, oct. 2020)",1,data/gpx/jungfrau_marathon.gpx
 Jake Heslington,St. George Marathon,st_george,Descente longue,8036,21.7,57.6,Estimé,Record plat,1,data/gpx/st_george.gpx
 Michael Ottesen,St. George Marathon,st_george,Descente longue,8038,22.0,57.6,Estimé,Record plat,1,data/gpx/st_george.gpx
 Eric Nelson,St. George Marathon,st_george,Descente longue,8092,21.6,57.6,Estimé,Record plat (identité à vérifier),1,data/gpx/st_george.gpx

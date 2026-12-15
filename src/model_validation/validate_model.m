@@ -17,11 +17,11 @@ dossier = 'src/model_validation/data';  % contient races.csv et gpx_files
 
 %% 2. Parameters
 alpha = 0.05;            % seuil du test de Student (5 %)
-endurance_index = -6;  % indice de Peronnet-Thibault : -5 = très bonne endurance, -10 = endurance faible
-Rin_h = 70;              % apport en glucides [g/h], le même pour tous (Jeukendrup : 60 à 90 g/h)
+endurance_index = -5.4;  % indice de Peronnet-Thibault : -5 = très bonne endurance, -10 = endurance faible
+Rin_h = 90;              % apport en glucides [g/h], le même pour tous (Jeukendrup : 60 à 90 g/h)
 Rmax_h = 90;             % oxydation maximale des glucides [g/h], comme run_model.m
 v_downhill_max = 0;      % 0 = pas de limite de vitesse en descente, comme run_model.m
-loading_level = 1;       % 1 = réserves de glycogène maximales, comme run_model.m
+loading_level = 1;       % 1 = réserves de glycogène maximales, comme run_model.mp
 
 % Glycogène initial G0 : même formule et mêmes constantes que compute_G0 dans run_model.m (Rapoport, 2010)
 m_liver = 0.025;         % le foie représente 2,5 % de la masse du corps

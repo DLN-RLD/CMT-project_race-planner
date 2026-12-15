@@ -11,8 +11,8 @@ distances = clean_table.distances;
 
 
 % Profil coureur
-runner.mass            = 68.0; % [kg]
-runner.vma             = 18.0; % [km/h]
+runner.mass            = 50.7; % [kg]
+runner.vma             = 16.8; % [km/h]
 runner.G0              = compute_G0(runner.mass,1); %Inputs:
                                                     % mass          - Runner body mass [kg] (> 0)
                                                     % loading_level - Carbohydrate loading level in [0, 1] (default: 0)
