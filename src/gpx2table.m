@@ -1,36 +1,36 @@
-%%%%%%%%%%%%%% Parameters %%%%%%%%%%%%%%
+% Parameters
 
 if exist('gpxFile', 'var') == 0
     gpxFile = fullfile('data', 'race.gpx');
 end
 step = 15; % spacing between points [m]
 
-%%%%%%%%%%%%%% 1st step : Read the GPX file %%%%%%%%%%%%%%
+% 1st step: Read the GPX file
 
 [lat, lon, alt] = readGpx(gpxFile);
 
-%%%%%%%%%%%%%% 2nd step : Cumulative horizontal distance %%%%%%%%%%%%%%
+% 2nd step: Cumulative horizontal distance
 
 [dist, alt] = cumulativeDistance(lat, lon, alt);
 
-%%%%%%%%%%%%%% 3rd step : Resample the altitude every "step" meters %%%%%%%%%%%%%%
+% 3rd step: Resample the altitude every "step" meters
 
 s = (0:step:dist(end))'; % s = [0, 10, 20, ...]
 altR = interp1(dist, alt, s, 'linear'); % altitude at each of those distances
 
-%%%%%%%%%%%%%% 4th step : Slope between neighbouring points %%%%%%%%%%%%%%
+% 4th step: Slope between neighbouring points
 
 slope = 100 * diff(altR) / step; % slope in percents (n-1 values)
 segment = (1:numel(slope))'; %
 
-%%%%%%%%%%%%%% 5th step : Write the table %%%%%%%%%%%%%%
+% 5th step: Write the table
 raw_table = table(segment, slope, 'VariableNames', {'segment', 'slope_percent'});
 clean_table = table(raw_table.slope_percent / 100, ...
     step * ones(height(raw_table), 1), 'VariableNames', {'slopes', 'distances'}); % gives the slopes as fractions and the distances in m
 
 
 
-%%%%%%%%%%%%%% LOCAL FUNCTIONS %%%%%%%%%%%%%%%
+% LOCAL FUNCTIONS
 
 function [lat, lon, alt] = readGpx(gpxFile)
 doc = xmlread(gpxFile); % parses the XML file into a tree of Java objects.

@@ -1,16 +1,16 @@
 addpath("bin");
-force_rebuild = false; % Passer a false une fois le code C stabilise
+force_rebuild = false; % set to false once the C code is stable
 if force_rebuild || ~isfile(fullfile("bin", "mex_solver." + mexext))
     mex -R2018a src/codeC/mex_solver.c src/codeC/model.c -Isrc/codeC -outdir bin
 end
 
-% Parcours (from gpx2table)
+% Course (from gpx2table)
 slopes    = clean_table.slopes;
 distances = clean_table.distances;
 
 
 
-% Profil coureur
+% Runner profile
 runner.mass            = 65; % [kg]
 runner.vma             = 17.5; % [km/h]
 runner.G0              = compute_G0(runner.mass,1); %Inputs:
@@ -18,21 +18,21 @@ runner.G0              = compute_G0(runner.mass,1); %Inputs:
                                                     % loading_level - Carbohydrate loading level in [0, 1] (default: 0)
                                                     %       0 = normal diet (rho_l = 195, rho_m = 80 kcal/kg)
                                                     %       1 = maximal supercompensation (rho_l = 360, rho_m = 144 kcal/kg)
-runner.endurance_index = compute_endurance_index(runner.vma, 21000, 88*60); % VMA [km/h], dist [m], temps [s]
-runner.Rmax_h          = 90.0;    % 60 : glucose seul | 90 : mix glucose + fructose [g/h]
-runner.v_downhill_max  = 0; % 0 = desactive | ex. 18/3.6 pour brider a 18 km/h [m/s]
-                                  % 10 km/h pour amateur, 12 km/h pour
-                                  % entrainé, 14 km/h pour élite (déduit de
+runner.endurance_index = compute_endurance_index(runner.vma, 21000, 88*60); % VMA [km/h], dist [m], time [s]
+runner.Rmax_h          = 90.0;    % 60: glucose only | 90: glucose + fructose mix [g/h]
+runner.v_downhill_max  = 0; % 0 = disabled | e.g. 18/3.6 to limit to 18 km/h [m/s]
+                                  % 10 km/h for amateur, 12 km/h for
+                                  % trained, 14 km/h for elite (deduced from
                                   % test_downhill)
 
-% Comparaison des strategies glucidiques
+% Comparison of the carbohydrate strategies
 Rin_list  = [0; 30; 60; 90];
 n_cases   = length(Rin_list);
 
-temps_str = strings(n_cases, 1);
+time_str = strings(n_cases, 1);
 I_opt_pct = zeros(n_cases, 1);
 G_fin_g   = zeros(n_cases, 1);
-limite    = strings(n_cases, 1);
+limiting  = strings(n_cases, 1);
 
 tables_for_plots = cell(n_cases, 1); % a cell array can contain any types (here, tables)
 
@@ -40,18 +40,18 @@ for k = 1:n_cases
     runner.Rin_h = Rin_list(k);
     [I_k, t_k, G_fin_k, prof_k] = mex_solver(distances, slopes, runner);
 
-    temps_str(k) = string(duration(0, 0, round(t_k)));
+    time_str(k) = string(duration(0, 0, round(t_k)));
     I_opt_pct(k) = round(100 * I_k, 1);
     G_fin_g(k)   = round(G_fin_k, 1);
-    limite(k)    = string(prof_k.limiting_factor);
+    limiting(k)  = string(prof_k.limiting_factor);
 
     % tables required for plots
     tables_for_plots{k} = table(prof_k.cum_dist_m, prof_k.cum_time_s, prof_k.speed_ms, prof_k.is_walking, prof_k.local_intensity, prof_k.glycogen_g, ...
         'VariableNames', {'CumDist_m','CumTime_s','Speed_ms', 'Walking','Intensity','Glycogen_g'});
 end
 
-T = table(Rin_list, temps_str, I_opt_pct, G_fin_g, limite, ...
-    'VariableNames', {'Rin_g_h', 'Temps', 'I_opt_pct', 'G_final_g', 'Limite'});
+T = table(Rin_list, time_str, I_opt_pct, G_fin_g, limiting, ...
+    'VariableNames', {'Rin_g_h', 'Time', 'I_opt_pct', 'G_final_g', 'Limiting_factor'});
 
 function G0 = compute_G0(mass, loading_level)
 % COMPUTE_G0 Estimates the initial accessible glycogen store G0 [g].

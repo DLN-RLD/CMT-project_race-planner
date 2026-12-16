@@ -1,31 +1,31 @@
 runner,race,race_id,group,t_real_s,vma_kmh,weight_kg,weight_status,vma_reliability,use_primary,gpx
-Meikael Beaudoin Rousseau,Mount Washington Road Race 2026,mount_washington,Montée courte,3591,22.3,57.6,Estimé,"Record plat (5000 m en 13:39.57, fév. 2023)",1,data/gpx/mount_washington.gpx
-Rémi Leroux,Mount Washington Road Race 2026,mount_washington,Montée courte,3714,19.3,57.6,Estimé,"Semi 1:13:17 (Franconia Notch 2024, parcours vallonné : VMA probablement sous-estimée)",0,data/gpx/mount_washington.gpx
-Joseph Gray,Mount Washington Road Race 2026,mount_washington,Montée courte,3744,22.4,57.6,Estimé,"Record plat ancien (10 000 m en 28:18.73, 2017 ; 42 ans en 2026 : VMA probablement surestimée)",0,data/gpx/mount_washington.gpx
-Eric Blake,Mount Washington Road Race 2026,mount_washington,Montée courte,3780,20.9,57.6,Estimé,"Record plat très ancien (20 km en 1:03:29, 2006 ; 47 ans en 2026 : VMA probablement surestimée)",0,data/gpx/mount_washington.gpx
-Alexandre Ricard,Mount Washington Road Race 2026,mount_washington,Montée courte,3840,20.9,57.6,Estimé,"Record plat (10 km en 30:29, sept. 2023)",1,data/gpx/mount_washington.gpx
-Anthony Felber,Neirivue-Moléson 2026,neirivue_moleson,Montée courte,3610,21.2,57.6,Estimé,"Record plat (semi 1:06:14, Barcelone, fév. 2025)",1,data/gpx/neirivue_moleson.gpx
-Jimmy Gressier,10 km de Lille,lille_10k,Plat court,1627,23.3,62,Sourcé,Record plat,1,data/gpx/lille_10k.gpx
-Liv Westphal,Corrida de Houilles,houilles_10k,Plat court,1875,19.9,50.7,Estimé,Record plat,1,data/gpx/houilles_10k.gpx
-Manon Trapp,10 km de Paris (adidas 10K),paris_10k,Plat court,1947,19.9,49,Sourcé,Record plat,1,data/gpx/paris_10k.gpx
-Bastien Augusto,10 km de Valence,valence_10k,Plat court,1715,22.7,58,Sourcé,Record plat,1,data/gpx/valence_10k.gpx
-Sifan Hassan,5 km de Monaco,monaco_5k,Plat court,884,21.2,49,Sourcé,Record plat,1,data/gpx/monaco_5k.gpx
-Kenenisa Bekele,Great Ireland Run (10 km),ireland_10k,Plat court,1669,24.0,56,Sourcé,Record plat,1,data/gpx/ireland_10k.gpx
-Guillaume Ruel,100 km de la Somme,somme_100k,Plat long,24168,21.6,57.6,Estimé,Record plat,1,data/gpx/somme_100k.gpx
-Stéphanie Gicquel,100 km de la Somme,somme_100k,Plat long,28193,16.8,50.7,Estimé,Record plat,1,data/gpx/somme_100k.gpx
-Camille Chaigneau,100 km de la Somme,somme_100k,Plat long,26938,18.7,50.7,Estimé,Record plat,1,data/gpx/somme_100k.gpx
-Jason Pointeau,100 km de Steenwerck 2026,steenwerck_100k,Plat long,23021,22.1,57.6,Estimé,"Record plat (semi 1:03:21, Bordeaux, nov. 2025)",1,data/gpx/steenwerck_100k.gpx
-Justin Dourlens,100 km de Steenwerck 2026,steenwerck_100k,Plat long,23081,21.2,68,Sourcé,"Record plat (marathon 2:18:28, Valence, déc. 2023)",1,data/gpx/steenwerck_100k.gpx
-Haruki Okayama,Championnats du monde IAU 100 km Bernau 2022,iau100k_bernau_2022,Plat long,22330,21.1,57.6,Estimé,Record plat (10 000 m en 30:08.44 en nov. 2021),1,data/gpx/iau100k_bernau_2022.gpx
-Matt Carpenter,Pikes Peak Ascent,pikes_peak_ascent,Montée longue,7266,25.2,55.8,Sourcé,VO2max publiée,1,data/gpx/pikes_peak_ascent.gpx
-Rémi Bonnet,Pikes Peak Ascent,pikes_peak_ascent,Montée longue,7220,25.5,57.6,Estimé,VO2max publiée (prudence : conditions de test),1,data/gpx/pikes_peak_ascent.gpx
-Kim Dobson,Pikes Peak Ascent,pikes_peak_ascent,Montée longue,8698,17.5,50.7,Estimé,Record plat,1,data/gpx/pikes_peak_ascent.gpx
-Jack White,Jungfrau-Marathon 2026,jungfrau_marathon,Montée longue,11307,21.2,57.6,Estimé,"Record plat (5000 m en 14:26.59, juin 2024)",1,data/gpx/jungfrau_marathon.gpx
-Erik Hille,Jungfrau-Marathon 2026,jungfrau_marathon,Montée longue,11377,21.9,57.6,Estimé,"Record plat (semi 1:03:46, Barcelone, fév. 2026)",1,data/gpx/jungfrau_marathon.gpx
-Laura Hottenrott,Jungfrau-Marathon 2026,jungfrau_marathon,Montée longue,12056,19.9,50.7,Estimé,"Record plat (semi 1:10:49, oct. 2020)",1,data/gpx/jungfrau_marathon.gpx
-Jake Heslington,St. George Marathon,st_george,Descente longue,8036,21.7,57.6,Estimé,Record plat,1,data/gpx/st_george.gpx
-Michael Ottesen,St. George Marathon,st_george,Descente longue,8038,22.0,57.6,Estimé,Record plat,1,data/gpx/st_george.gpx
-Eric Nelson,St. George Marathon,st_george,Descente longue,8092,21.6,57.6,Estimé,Record plat (identité à vérifier),1,data/gpx/st_george.gpx
-Kyle Brush,REVEL Big Cottonwood,revel_bigcottonwood,Descente longue,9583,20.0,57.6,Estimé,Record plat,1,data/gpx/revel_bigcottonwood.gpx
-Braydon Manley,Marathon de St George 2025,st_george,Descente longue,8337,20.4,57.6,Estimé,Record plat (semi 1:08:58 Hobble Creek 2022 - parcours peut-être en descente),0,data/gpx/st_george.gpx
-Kodi Kleven,Marathon de St George 2025,st_george,Descente longue,8921,19.3,50.7,Estimé,Record plat (semi 1:13:10 Hobble Creek 2019 - ancien),0,data/gpx/st_george.gpx
+Meikael Beaudoin Rousseau,Mount Washington Road Race 2026,mount_washington,Short uphill,3591,22.3,57.6,Estimé,"Record plat (5000 m en 13:39.57, fév. 2023)",1,data/gpx/mount_washington.gpx
+Rémi Leroux,Mount Washington Road Race 2026,mount_washington,Short uphill,3714,19.3,57.6,Estimé,"Semi 1:13:17 (Franconia Notch 2024, parcours vallonné : VMA probablement sous-estimée)",0,data/gpx/mount_washington.gpx
+Joseph Gray,Mount Washington Road Race 2026,mount_washington,Short uphill,3744,22.4,57.6,Estimé,"Record plat ancien (10 000 m en 28:18.73, 2017 ; 42 ans en 2026 : VMA probablement surestimée)",0,data/gpx/mount_washington.gpx
+Eric Blake,Mount Washington Road Race 2026,mount_washington,Short uphill,3780,20.9,57.6,Estimé,"Record plat très ancien (20 km en 1:03:29, 2006 ; 47 ans en 2026 : VMA probablement surestimée)",0,data/gpx/mount_washington.gpx
+Alexandre Ricard,Mount Washington Road Race 2026,mount_washington,Short uphill,3840,20.9,57.6,Estimé,"Record plat (10 km en 30:29, sept. 2023)",1,data/gpx/mount_washington.gpx
+Anthony Felber,Neirivue-Moléson 2026,neirivue_moleson,Short uphill,3610,21.2,57.6,Estimé,"Record plat (semi 1:06:14, Barcelone, fév. 2025)",1,data/gpx/neirivue_moleson.gpx
+Jimmy Gressier,10 km de Lille,lille_10k,Short flat,1627,23.3,62,Sourcé,Record plat,1,data/gpx/lille_10k.gpx
+Liv Westphal,Corrida de Houilles,houilles_10k,Short flat,1875,19.9,50.7,Estimé,Record plat,1,data/gpx/houilles_10k.gpx
+Manon Trapp,10 km de Paris (adidas 10K),paris_10k,Short flat,1947,19.9,49,Sourcé,Record plat,1,data/gpx/paris_10k.gpx
+Bastien Augusto,10 km de Valence,valence_10k,Short flat,1715,22.7,58,Sourcé,Record plat,1,data/gpx/valence_10k.gpx
+Sifan Hassan,5 km de Monaco,monaco_5k,Short flat,884,21.2,49,Sourcé,Record plat,1,data/gpx/monaco_5k.gpx
+Kenenisa Bekele,Great Ireland Run (10 km),ireland_10k,Short flat,1669,24.0,56,Sourcé,Record plat,1,data/gpx/ireland_10k.gpx
+Guillaume Ruel,100 km de la Somme,somme_100k,Long flat,24168,21.6,57.6,Estimé,Record plat,1,data/gpx/somme_100k.gpx
+Stéphanie Gicquel,100 km de la Somme,somme_100k,Long flat,28193,16.8,50.7,Estimé,Record plat,1,data/gpx/somme_100k.gpx
+Camille Chaigneau,100 km de la Somme,somme_100k,Long flat,26938,18.7,50.7,Estimé,Record plat,1,data/gpx/somme_100k.gpx
+Jason Pointeau,100 km de Steenwerck 2026,steenwerck_100k,Long flat,23021,22.1,57.6,Estimé,"Record plat (semi 1:03:21, Bordeaux, nov. 2025)",1,data/gpx/steenwerck_100k.gpx
+Justin Dourlens,100 km de Steenwerck 2026,steenwerck_100k,Long flat,23081,21.2,68,Sourcé,"Record plat (marathon 2:18:28, Valence, déc. 2023)",1,data/gpx/steenwerck_100k.gpx
+Haruki Okayama,Championnats du monde IAU 100 km Bernau 2022,iau100k_bernau_2022,Long flat,22330,21.1,57.6,Estimé,Record plat (10 000 m en 30:08.44 en nov. 2021),1,data/gpx/iau100k_bernau_2022.gpx
+Matt Carpenter,Pikes Peak Ascent,pikes_peak_ascent,Long uphill,7266,25.2,55.8,Sourcé,VO2max publiée,1,data/gpx/pikes_peak_ascent.gpx
+Rémi Bonnet,Pikes Peak Ascent,pikes_peak_ascent,Long uphill,7220,25.5,57.6,Estimé,VO2max publiée (prudence : conditions de test),1,data/gpx/pikes_peak_ascent.gpx
+Kim Dobson,Pikes Peak Ascent,pikes_peak_ascent,Long uphill,8698,17.5,50.7,Estimé,Record plat,1,data/gpx/pikes_peak_ascent.gpx
+Jack White,Jungfrau-Marathon 2026,jungfrau_marathon,Long uphill,11307,21.2,57.6,Estimé,"Record plat (5000 m en 14:26.59, juin 2024)",1,data/gpx/jungfrau_marathon.gpx
+Erik Hille,Jungfrau-Marathon 2026,jungfrau_marathon,Long uphill,11377,21.9,57.6,Estimé,"Record plat (semi 1:03:46, Barcelone, fév. 2026)",1,data/gpx/jungfrau_marathon.gpx
+Laura Hottenrott,Jungfrau-Marathon 2026,jungfrau_marathon,Long uphill,12056,19.9,50.7,Estimé,"Record plat (semi 1:10:49, oct. 2020)",1,data/gpx/jungfrau_marathon.gpx
+Jake Heslington,St. George Marathon,st_george,Long downhill,8036,21.7,57.6,Estimé,Record plat,1,data/gpx/st_george.gpx
+Michael Ottesen,St. George Marathon,st_george,Long downhill,8038,22.0,57.6,Estimé,Record plat,1,data/gpx/st_george.gpx
+Eric Nelson,St. George Marathon,st_george,Long downhill,8092,21.6,57.6,Estimé,Record plat (identité à vérifier),1,data/gpx/st_george.gpx
+Kyle Brush,REVEL Big Cottonwood,revel_bigcottonwood,Long downhill,9583,20.0,57.6,Estimé,Record plat,1,data/gpx/revel_bigcottonwood.gpx
+Braydon Manley,Marathon de St George 2025,st_george,Long downhill,8337,20.4,57.6,Estimé,Record plat (semi 1:08:58 Hobble Creek 2022 - parcours peut-être en descente),0,data/gpx/st_george.gpx
+Kodi Kleven,Marathon de St George 2025,st_george,Long downhill,8921,19.3,50.7,Estimé,Record plat (semi 1:13:10 Hobble Creek 2019 - ancien),0,data/gpx/st_george.gpx

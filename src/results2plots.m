@@ -4,7 +4,7 @@ close all;
 base_runner = runner;
 base_runner.Rin_h = 0;
 
-%%%%%%%%%%%% FIGURE 1 : Evaluating the model %%%%%%%%%%%%%
+% FIGURE 1: Evaluating the model
 figure(1);
 hold on
 colors = parula(numel(Rin_list));            % one color per strategy
@@ -19,7 +19,7 @@ legend('Location', 'eastoutside'); grid on
 title('Glycogen stock for each carbohydrate intake strategy');
 hold off
 
-%%%%%%%%%%%% FIGURE 2 : Comparing the parameters %%%%%%%%%%%%%
+% FIGURE 2: Comparing the parameters
 course_scale = 1;       % 1 = the course as it is; try 5 for a long race, where glycogen can become limiting
 pct_list     = -30:10:30;                                        % change applied to each parameter (%)
 
@@ -55,7 +55,7 @@ title(sprintf('Effect of each parameter on the total time (reference time: %s)',
     string(duration(0, 0, round(t_ref)))));
 hold off
 
-%%%%%%%%%%%% FIGURE 3 : Information for the runner (race planner) %%%%%%%%%%%%%
+% FIGURE 3: Information for the runner (race planner)
 
 % ---------- Data for figure 3 ----------
 [~, ~, ~, prof] = mex_solver(distances, slopes, base_runner);
@@ -77,7 +77,7 @@ area(xs, yl(1) + ys * (yl(2) - yl(1)), yl(1), 'FaceColor', 'r', 'FaceAlpha', 0.1
 ylim(yl);
 xlabel('Distance (km)'); ylabel('Pace (min/km)'); legend('Location', 'best'); grid on
 
-%%%%%%%%%%%% FIGURE 4 : Speed vs slope %%%%%%%%%%%%%
+% FIGURE 4: Speed vs slope
 
 % ---------- Clean curve: one short segment per slope, runner is fresh ----------
 slope_list = (-0.30:0.01:0.40)';                 % slopes as fractions (-30% ... +40%)
