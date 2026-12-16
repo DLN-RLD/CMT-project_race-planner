@@ -15,12 +15,12 @@ slopes    = clean_table.slopes;          % divide by 100 since slopes we're actu
 distances = clean_table.distances;      % every segment is 'step' m long
 
 % Profil coureur
-runner.mass            = 70.0;
-runner.vma             = 16;
+runner.mass            = 65.0;
+runner.vma             = 17,5;
 runner.G0              = compute_G0(runner.mass, 0);
-runner.endurance_index = compute_endurance_index(runner.vma, 10000, 43*60); % -5/-6 : tres endurant | -7/-8 : entraine | -9/-10 : peu endurant
+runner.endurance_index = compute_endurance_index(runner.vma, 21000, 88*60) % -5/-6 : tres endurant | -7/-8 : entraine | -9/-10 : peu endurant
 runner.Rmax_h          = 60;     % 60 : glucose seul | 90 : mix glucose + fructose [g/h]
-runner.v_downhill_max  = 14.0/3.6; % 0 = desactive | ex. 18/3.6 pour brider a 18 km/h [m/s]
+runner.v_downhill_max  = 14/3,6 ; % 0 = desactive | ex. 18/3.6 pour brider a 18 km/h [m/s]
                                    % 10 km/h pour amateur, 12 km/h pour
                                    % entrainé, 14 km/h pour élite (déduit de
                                    % test_downhill
