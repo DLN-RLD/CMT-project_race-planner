@@ -2,7 +2,6 @@ close all;
 
 % ---------- Setup our "base" runner ----------
 base_runner = runner;
-base_runner.Rin_h = 0;
 
 % FIGURE 1: Evaluating the model
 figure(1);
@@ -77,36 +76,20 @@ area(xs, yl(1) + ys * (yl(2) - yl(1)), yl(1), 'FaceColor', 'r', 'FaceAlpha', 0.1
 ylim(yl);
 xlabel('Distance (km)'); ylabel('Pace (min/km)'); legend('Location', 'best'); grid on
 
-% FIGURE 4: Speed vs slope
-
-% ---------- Clean curve: one short segment per slope, runner is fresh ----------
-slope_list = (-0.30:0.01:0.40)';                 % slopes as fractions (-30% ... +40%)
-seg_len    = 100;                                % short segment (m), so fatigue stays negligible
-v_ms   = zeros(size(slope_list));
-for k = 1:numel(slope_list)
-    [~, ~, ~, p] = mex_solver(seg_len, slope_list(k), base_runner);
-    v_ms(k)   = p.speed_ms(1);
-end
-v_kmh = v_ms * 3.6;
-pace_min_km = 60 ./ v_kmh;                       % min/km
+% FIGURE 4: speed vs slope, taken from the race itself
+[~, ~, ~, prof] = mex_solver(distances, slopes, base_runner);
+v_kmh = prof.speed_ms(:) * 3.6;
+slope_pct = slopes(:) * 100;
+[slope_pct, idx] = sort(slope_pct);
+v_kmh = v_kmh(idx);
+pace_min_km = 60 ./ v_kmh;
 
 figure(4);
 tiledlayout(2, 1, 'TileSpacing', 'compact', 'Padding', 'compact');
-
-% Speed vs slope
-nexttile; hold on
-grid on
-plot(slope_list*100, v_kmh, 'b-', 'LineWidth', 1.5);
-xline(0, 'k:');
-xlabel('Slope (%)'); ylabel('Speed (km/h)');
-title('Speed to hold at each slope');
-
-% Pace vs slope (easier to use while running)
-nexttile; hold on
-plot(slope_list*100, pace_min_km, 'b-', 'LineWidth', 1.5);
-xline(0, 'k:');
-xlabel('Slope (%)'); ylabel('Pace (min/km)'); grid on
-
+nexttile; plot(slope_pct, v_kmh, 'b.'); grid on
+xlabel('Slope (%)'); ylabel('Speed (km/h)'); title('Speed to hold at each slope')
+nexttile; plot(slope_pct, pace_min_km, 'b.'); grid on
+xlabel('Slope (%)'); ylabel('Pace (min/km)')
 
 
 % ---------- Local functions ----------
