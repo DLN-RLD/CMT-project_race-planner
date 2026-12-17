@@ -1,0 +1,7 @@
+Group,n,Mean_error,Mean_abs_error,t_obs,t_crit,p,Conclusion
+Short uphill,6,2.99,5.73,0.84,2.57,0.437,no bias detected
+Short flat,6,2.1,3.39,1.25,2.57,0.268,no bias detected
+Long flat,6,-6.35,6.35,-3.54,2.57,0.017,significant bias
+Long uphill,6,-11.46,12.49,-2.21,2.57,0.078,no bias detected
+Long downhill,6,-7.84,7.84,-3.1,2.57,0.027,significant bias
+All,30,-4.11,7.16,-2.41,2.05,0.022,significant bias

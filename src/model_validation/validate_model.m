@@ -13,7 +13,7 @@ endurance_index = -5.4;  % Peronnet-Thibault index: -5 = very good endurance, -1
 Rin_h = 90;              % carbohydrate intake [g/h], the same for everyone (Jeukendrup: 60 to 90 g/h)
 Rmax_h = 90;             % maximal carbohydrate oxidation [g/h], as in run_model.m
 v_downhill_max = 0;      % 0 = no speed limit downhill, as in run_model.m
-loading_level = 1;       % 1 = maximal glycogen stores, as in run_model.m
+loading_level = 0;
 
 % Initial glycogen G0: same formula and same constants as compute_G0 in run_model.m (Rapoport, 2010)
 m_liver = 0.025;         % the liver represents 2.5 % of the body mass
