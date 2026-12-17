@@ -13,13 +13,14 @@ distances = clean_table.distances;
 % Runner profile
 runner.mass            = 65; % [kg]
 runner.vma             = 17.5; % [km/h]
-runner.G0              = compute_G0(runner.mass,1); %Inputs:
+runner.G0              = compute_G0(runner.mass,0); %Inputs:
                                                     % mass          - Runner body mass [kg] (> 0)
                                                     % loading_level - Carbohydrate loading level in [0, 1] (default: 0)
                                                     %       0 = normal diet (rho_l = 195, rho_m = 80 kcal/kg)
                                                     %       1 = maximal supercompensation (rho_l = 360, rho_m = 144 kcal/kg)
+runner.Rin_h = 60; % reference carbohydrate intake [g/h]
 runner.endurance_index = compute_endurance_index(runner.vma, 21000, 88*60); % VMA [km/h], dist [m], time [s]
-runner.Rmax_h          = 90.0;    % 60: glucose only | 90: glucose + fructose mix [g/h]
+runner.Rmax_h          = 90.0; % 60: glucose only | 90: glucose + fructose mix [g/h]
 runner.v_downhill_max  = 0; % 0 = disabled | e.g. 18/3.6 to limit to 18 km/h [m/s]
                                   % 10 km/h for amateur, 12 km/h for
                                   % trained, 14 km/h for elite (deduced from
@@ -37,8 +38,9 @@ limiting  = strings(n_cases, 1);
 tables_for_plots = cell(n_cases, 1); % a cell array can contain any types (here, tables)
 
 for k = 1:n_cases
-    runner.Rin_h = Rin_list(k);
-    [I_k, t_k, G_fin_k, prof_k] = mex_solver(distances, slopes, runner);
+    r = runner;
+    r.Rin_h = Rin_list(k);
+    [I_k, t_k, G_fin_k, prof_k] = mex_solver(distances, slopes, r);
 
     time_str(k) = string(duration(0, 0, round(t_k)));
     I_opt_pct(k) = round(100 * I_k, 1);
