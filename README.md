@@ -12,9 +12,9 @@ The program implements a three-layer semi-mechanistic bioenergetic model using a
 
 1. **Preprocessing & Runner Calibration (MATLAB — `src/`):**
    - `gpx2table.m` parses raw `.gpx` coordinates and discretizes the course into elevation segments (distance and decimal slope).
-   - `run_model.m` configures the runner profile and calibrates physiological parameters from field inputs: initial accessible glycogen store $G_0$ (`compute_G0`) and aerobic endurance index $E$ (`compute_endurance_index`).
+   - `run_model.m` configures the runner profile and calibrates physiological parameters from field inputs (initial glycogen store and aerobic endurance index).
 2. **Discrete Course Simulation & Dual-Constraint Optimization (C — `src/codeC/`):**
-   - `model.c` implement the core physiological equations: graded running (RE3) and walking (LCDA) metabolic power, intensity-dependent carbohydrate oxidation fraction, exogenous carbohydrate ceiling, and logarithmic aerobic endurance decay.
+   - `model.c` implement the core physiological equations.
    - On each segment, the solver selects the faster (energetically cheapest) gait, optionally applies a biomechanical downhill speed cap, and integrates elapsed time and glycogen mass balance.
    - Two 30-iteration bisection loops solve for the aerobic ceiling ($I_{\text{aero}}$) and the glycogen depletion limit ($I_{\text{glyco}}$), yielding the optimal iso-intensity $I_{\text{opt}} = \min(I_{\text{aero}}, I_{\text{glyco}})$ and identifying the active limiting factor.
 3. **MEX Interface & Post-Processing (`src/codeC/mex_solver.c`, `main.m`):**
@@ -71,9 +71,9 @@ The final project report detailing the bioenergetic model, numerical validation,
 
 ### Dependencies
 
-- **Operating System:** Tested on the EPFL SIE Linux VDI (Ubuntu/Linux) and macOS; compatible with Windows provided a supported C compiler is configured.
+- **Operating System:** Tested on the EPFL ENAC Linux VDI (Ubuntu/Linux) and MacOS; compatible with Windows provided a supported C compiler is configured.
 - **MATLAB:** R2018a or newer.
-- **C Compiler:** A MATLAB-supported C compiler (e.g., `gcc` on Linux, Xcode Command Line Tools on macOS, or MinGW-w64 on Windows) configured via `mex -setup C`.
+- **C Compiler:** A MATLAB-supported C compiler (e.g., `gcc` on Linux, Xcode Command Line Tools on macOS, or MinGW-w64 on Windows).
 
 ### Build
 
@@ -111,12 +111,7 @@ Alternatively, open the repository folder in the MATLAB desktop interface and ex
 ### Data sources
 
 - **Physiological & bioenergetic models:** All model equations and reference constants are drawn from peer-reviewed sports science literature (Péronnet & Thibault 1989; Romijn et al. 1993; Rapoport 2010; Jeukendrup 2014; Looney et al. 2019, 2026). Complete bibliographic details and derivations are provided in [`docs/report.pdf`](docs/report.pdf).
-- **GPX tracks & validation data:** Real-world course `.gpx` files and official race results used for validation are stored in `data/` and documented in Section 4 of [`docs/report.pdf`](docs/report.pdf).
-
-### Code
-
-- The bioenergetic solver, MEX wrapper, and MATLAB scripts were developed by the project contributors.
-- **LLM assistance:** Google Gemini and Anthropic Claude were used as a support tool during development for code structuring and writing, C/MATLAB debugging, verification of literature equations, and drafting parts of the documentation (`README.md` and LaTeX report formatting).
+- **GPX tracks & validation data:** Real-world course `.gpx` files and official race results used for validation are stored in `data/` and documented in section 3 and 4 of [`docs/report.pdf`](docs/report.pdf).
 
 ### Code
 
@@ -124,6 +119,6 @@ The project architecture, modeling choices, and validation workflow were directe
 
 - **Model design & iterative refinement:** LLMs were used as a continuous sounding board to explore, compare, and challenge candidate bioenergetic formulations (e.g., transitioning from Minetti's polynomials to RE3/LCDA and adding the Péronnet–Thibault aerobic ceiling). This iterative back-and-forth enabled us to reach a more rigorous model than we would have designed alone, while every proposed equation, constant, and assumption was independently checked, corrected when necessary, and traced back to primary peer-reviewed literature.
 - **Code architecture & implementation:** Starting from an initial structure designed manually by the team, we used LLMs to refine the codebase into a cleaner, more modular MATLAB/C-MEX layout. Most functions were drafted function-by-function by the LLMs based on our specifications and debugging feedback. However, every single line was manually reviewed, tested, modified, and re-verified by the contributors so that the entire codebase is fully understood and owned by the team.
-- **Documentation & formatting:** LLMs were used to polish, structure, and format this `README.md` as well as parts of the LaTeX report (`docs/report.pdf`) from outlines, technical notes, and drafts written by the contributors.
+- **Documentation & formatting:** LLMs were used to polish and format this `README.md` as well as parts of the LaTeX report (`docs/report.pdf`) from outlines, technical notes, and drafts written by the contributors.
   
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
