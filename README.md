@@ -37,7 +37,7 @@ For full mathematical derivations, literature references, validation against off
 ### Input files
 
 1. **Course track (`data/*.gpx`):**
-   A `.gpx` file of the studied course containing latitude, longitude, and elevation coordinates for each GPS waypoint. All sample tracks are stored in `data/`.
+   A `.gpx` file of the studied course containing latitude, longitude, and elevation coordinates for each GPS waypoint. The name `race.gpx` is important. All sample tracks are stored in `data/`.
 2. **Runner profile (`run_model.m`):**
    Runner parameters are defined directly in the `runner` structure inside `run_model.m`:
    - **Required parameters:**
