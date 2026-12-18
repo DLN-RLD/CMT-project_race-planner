@@ -72,7 +72,7 @@ The final project report detailing the bioenergetic model, numerical validation,
 ### Dependencies
 
 - **Operating System:** Tested on the EPFL ENAC Linux VDI (Ubuntu/Linux) and MacOS; compatible with Windows provided a supported C compiler is configured.
-- **MATLAB:** R2018a or newer.
+- **MATLAB:** R2018b or newer.
 - **C Compiler:** A MATLAB-supported C compiler (e.g., `gcc` on Linux, Xcode Command Line Tools on macOS, or MinGW-w64 on Windows).
 
 ### Build
