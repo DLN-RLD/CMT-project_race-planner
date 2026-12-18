@@ -83,6 +83,8 @@ The C solver is automatically compiled the first time the program runs (or whene
 matlab -batch "mex -R2018a src/mex_solver.c src/model.c -Isrc -outdir bin"
 ```
 
+In order for the execution to work, the matlab path has to be added 
+
 This generates the compiled shared binary inside `bin/` (e.g., `bin/mex_solver.mexa64` on Linux).
 
 ### Execute
