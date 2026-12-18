@@ -6,13 +6,13 @@ base_runner = runner;
 % FIGURE 1: glycogen stock during the race, one curve per carbohydrate intake
 f1 = figure(1);
 hold on
-colors = parula(numel(Rin_list));            % one color per strategy
+colors = parula(numel(Rin_list)); % one color per strategy
 for k = 1:numel(Rin_list)
     plot(tables_for_plots{k}.CumTime_s/3600, tables_for_plots{k}.Glycogen_g, 'Color', colors(k, :), 'LineWidth', 1.5, ...
         'DisplayName', sprintf('%g g/h', Rin_list(k)));
 end
 yline(base_runner.G0, 'k:', 'G0', 'LabelHorizontalAlignment', 'left', ...
-    'LabelVerticalAlignment', 'bottom', 'HandleVisibility', 'off');   % starting stock
+    'LabelVerticalAlignment', 'bottom', 'HandleVisibility', 'off');    % starting stock
 yline(0, 'k--', 'HandleVisibility', 'off');                            % empty stock
 xlabel('Time (h)'); ylabel('Glycogen stock (g)');
 legend('Location', 'eastoutside'); grid on
@@ -21,17 +21,17 @@ hold off
 saveas(f1, 'results/glycogen_per_strategy.png');
 
 % FIGURE 2: effect of each parameter on the total time
-course_scale = 1;       % 1 = the course as it is; try 5 for a long race, where glycogen can become limiting
-pct_list     = -30:10:30;                                        % change applied to each parameter (%)
+course_scale = 1;         % 1 = the course as it is; try 5 for a long race, where glycogen can become limiting
+pct_list     = -30:10:30; % change applied to each parameter (%)
 
 % Reference runner: the runner of run_model.m (every parameter must be non-zero)
 ref = base_runner;
 
 pnames  = {'mass', 'vma', 'G0', 'Rin_h', 'endurance_index'};
-markers = {'o', 's', '^', 'd', 'x'};                             % different markers: curves can overlap
+markers = {'o', 's', '^', 'd', 'x'};           % different markers: curves can overlap
 
 [~, t_ref] = mex_solver(distances * course_scale, slopes, ref);
-ratio = zeros(numel(pnames), numel(pct_list));                   % new time / reference time
+ratio = zeros(numel(pnames), numel(pct_list)); % new time / reference time
 for p = 1:numel(pnames)
     for j = 1:numel(pct_list)
         current_runner = ref;
