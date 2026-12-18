@@ -13,22 +13,22 @@ The program implements a three-layer semi-mechanistic bioenergetic model using a
 1. **Preprocessing & Runner Calibration (MATLAB — `src/`):**
    - `gpx2table.m` parses raw `.gpx` coordinates and discretizes the course into elevation segments (distance and decimal slope).
    - `run_model.m` configures the runner profile and calibrates physiological parameters from field inputs (initial glycogen store and aerobic endurance index).
-2. **Discrete Course Simulation & Dual-Constraint Optimization (C — `src/codeC/`):**
+2. **Discrete Course Simulation & Dual-Constraint Optimization (C — `src/`):**
    - `model.c` implement the core physiological equations.
    - On each segment, the solver selects the faster (energetically cheapest) gait, optionally applies a biomechanical downhill speed cap, and integrates elapsed time and glycogen mass balance.
    - Two 30-iteration bisection loops solve for the aerobic ceiling ($I_{\text{aero}}$) and the glycogen depletion limit ($I_{\text{glyco}}$), yielding the optimal iso-intensity $I_{\text{opt}} = \min(I_{\text{aero}}, I_{\text{glyco}})$ and identifying the active limiting factor.
-3. **MEX Interface & Post-Processing (`src/codeC/mex_solver.c`, `main.m`):**
+3. **MEX Interface & Post-Processing (`src/mex_solver.c`, `main.m`):**
    - `mex_solver.c` wraps the C solver into a native MATLAB binary (`bin/mex_solver.*`), allowing `main.m` to run multi-strategy nutrition sweeps, parametric sensitivity analyses, CSV exports, and plotting in a single workflow.
 
 | Physical quantity | Literature basis | Code function | File |
 | :--- | :--- | :--- | :--- |
-| Running metabolic power $\dot{M}_{\text{run}}(S,G)$ | RE3 (Looney et al., 2026) | `re3_run_power` | `src/codeC/model.c` |
-| Walking metabolic power $\dot{M}_{\text{walk}}(S,G)$ | LCDA (Looney et al., 2019) | `lcda_walk_power` | `src/codeC/model.c` |
-| Maximal aerobic power $M_{\max}$ | Flat RE3 at VMA (Looney et al., 2026) | `compute_M_max` | `src/codeC/model.c` |
-| Carbohydrate fraction $f_c(I)$ | Romijn et al. (1993); Rapoport (2010) | `rapoport_cho_fraction` | `src/codeC/model.c` |
+| Running metabolic power $\dot{M}_{\text{run}}(S,G)$ | RE3 (Looney et al., 2026) | `re3_run_power` | `src/model.c` |
+| Walking metabolic power $\dot{M}_{\text{walk}}(S,G)$ | LCDA (Looney et al., 2019) | `lcda_walk_power` | `src/model.c` |
+| Maximal aerobic power $M_{\max}$ | Flat RE3 at VMA (Looney et al., 2026) | `compute_M_max` | `src/model.c` |
+| Carbohydrate fraction $f_c(I)$ | Romijn et al. (1993); Rapoport (2010) | `rapoport_cho_fraction` | `src/model.c` |
 | Initial glycogen store $G_0$ | Anthropometric model (Rapoport, 2010) | `compute_G0` | `src/run_model.m` |
-| Exogenous CHO oxidation $R_{\text{exo}}$ | Intestinal ceiling (Jeukendrup, 2014) | `jeukendrup_exo_rate` | `src/codeC/model.c` |
-| Aerobic ceiling $I_{\max}(T)$ | Péronnet & Thibault (1989) | `peronnet_I_max` | `src/codeC/model.c` |
+| Exogenous CHO oxidation $R_{\text{exo}}$ | Intestinal ceiling (Jeukendrup, 2014) | `jeukendrup_exo_rate` | `src/model.c` |
+| Aerobic ceiling $I_{\max}(T)$ | Péronnet & Thibault (1989) | `peronnet_I_max` | `src/model.c` |
 | Endurance index $E$ | Péronnet & Thibault (1989) | `compute_endurance_index` | `src/run_model.m` |
 
 For full mathematical derivations, literature references, validation against official race results, and model limitations, please refer to the project report in [`docs/report.pdf`](docs/report.pdf).
@@ -80,7 +80,7 @@ The final project report detailing the bioenergetic model, numerical validation,
 The C solver is automatically compiled the first time the program runs (or whenever `force_rebuild = true` is set in the MATLAB script). To compile the MEX binary manually from MATLAB (or via terminal), run:
 
 ```bash
-matlab -batch "mex -R2018a src/codeC/mex_solver.c src/codeC/model.c -Isrc/codeC -outdir bin"
+matlab -batch "mex -R2018a src/mex_solver.c src/model.c -Isrc -outdir bin"
 ```
 
 This generates the compiled shared binary inside `bin/` (e.g., `bin/mex_solver.mexa64` on Linux).
