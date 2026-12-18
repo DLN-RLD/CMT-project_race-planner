@@ -83,16 +83,18 @@ The C solver is automatically compiled the first time the program runs (or whene
 matlab -batch "mex -R2018a src/mex_solver.c src/model.c -Isrc -outdir bin"
 ```
 
-In order for the execution to work, the matlab path has to be added 
-
 This generates the compiled shared binary inside `bin/` (e.g., `bin/mex_solver.mexa64` on Linux).
 
 ### Execute
 
-From the repository root, run the full pipeline in one command from a Bash terminal:
+From the repository root, run the full pipeline in one command from a Bash terminal (replace "matlab" by your own matlab path):
 
 ```bash
 matlab -batch "main"
+```
+The command line to use on the EPFL VDI is the following : 
+```bash
+/usr/local/bin/matlab-2021b -batch "main"
 ```
 
 Alternatively, open the repository folder in the MATLAB desktop interface and execute `main.m`. All generated tables and plots are saved to `results/`.
