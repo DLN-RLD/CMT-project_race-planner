@@ -20,6 +20,7 @@ The program implements a three-layer semi-mechanistic bioenergetic model using a
 3. **MEX Interface & Post-Processing (`src/mex_solver.c`, `main.m`):**
    - `mex_solver.c` wraps the C solver into a native MATLAB binary (`bin/mex_solver.*`), allowing `main.m` to run multi-strategy nutrition sweeps, parametric sensitivity analyses, CSV exports, and plotting in a single workflow.
 
+The table below maps each physiological sub-model to its literature source and implementation in the codebase:
 | Physical quantity | Literature basis | Code function | File |
 | :--- | :--- | :--- | :--- |
 | Running metabolic power $\dot{M}_{\text{run}}(S,G)$ | RE3 (Looney et al., 2026) | `re3_run_power` | `src/model.c` |
@@ -36,7 +37,7 @@ For full mathematical derivations, literature references, validation against off
 
 ### Input files
 
-1. **Course track (`data/*.gpx`):**
+1. **Course track (`data/race.gpx`):**
    A `.gpx` file of the studied course containing latitude, longitude, and elevation coordinates for each GPS waypoint. The name `race.gpx` is important. All sample tracks are stored in `data/`.
 2. **Runner profile (`run_model.m`):**
    Runner parameters are defined directly in the `runner` structure inside `run_model.m`:
@@ -115,7 +116,7 @@ Alternatively, open the repository folder in the MATLAB desktop interface and ex
 ### Data sources
 
 - **Physiological & bioenergetic models:** All model equations and reference constants are drawn from peer-reviewed sports science literature (Péronnet & Thibault 1989; Romijn et al. 1993; Rapoport 2010; Jeukendrup 2014; Looney et al. 2019, 2026). Complete bibliographic details and derivations are provided in [`docs/report.pdf`](docs/report.pdf).
-- **GPX tracks & validation data:** Real-world course `.gpx` files and official race results used for validation are stored in `data/` and documented in section 3 and 4 of [`docs/report.pdf`](docs/report.pdf).
+- **GPX tracks & validation data:** Real-world course `.gpx` files and official race results used for validation are stored in `data/validation/` and documented in section 3 and 4 of [`docs/report.pdf`](docs/report.pdf).
 
 ### Code
 
