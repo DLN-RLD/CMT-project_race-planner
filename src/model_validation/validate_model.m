@@ -8,11 +8,11 @@ addpath('src', 'bin');
 data_folder = 'data/validation'; % contains races.csv and gpx_files
 
 % 2. Parameters
-alpha = 0.05; % significance level of the Student test (5 %)
+alpha = 0.05;                    % significance level of the Student test (5 %)
 endurance_index = -5.4;
-Rin_h = 90; % carbohydrate intake [g/h], the same for everyone
-Rmax_h = 90; % maximal carbohydrate oxidation [g/h], as in run_model.m
-v_downhill_max = 0; % 0 = no speed limit downhill, as in run_model.m
+Rin_h = 90;                      % carbohydrate intake [g/h], the same for everyone
+Rmax_h = 90;                     % maximal carbohydrate oxidation [g/h], as in run_model.m
+v_downhill_max = 0;              % 0 = no speed limit downhill, as in run_model.m
 loading_level = 0;
 
 % Initial glycogen G0: same formula and same constants as compute_G0 in run_model.m
@@ -53,20 +53,19 @@ for i = 1:n
     runner.Rmax_h = Rmax_h;
     runner.v_downhill_max = v_downhill_max;
 
-    % Run the model.
+    % Run the model
     [I_opt, t_tot, G_final, prof] = mex_solver(distances, slopes, runner);
     t_pred(i) = t_tot;
     limiting(i) = string(prof.limiting_factor);
 end
 
-% 5. Error of each runner, in %
-% error > 0: the model is too slow, error < 0: the model is too fast
+% 5. Error of each runner in %
 err = zeros(n, 1);
 for i = 1:n
     err(i) = 100 * (t_pred(i) - t_real(i)) / t_real(i);
 end
 
-% Table of results (times are in minutes)
+% Table of results (times in minutes)
 Results = table(T.runner, T.group, round(t_real/60, 1), round(t_pred/60, 1), round(err, 1), limiting, ...
     'VariableNames', {'Runner', 'Group', 'Real_min', 'Predicted_min', 'Error_pct', 'Limiting_factor'});
 disp('Results for each runner:')
@@ -99,15 +98,14 @@ for g = 1:nG+1
         end
     end
 
-    % Student test on the mean (unknown variance), as in the course.
-    % H0: mu = mu0 with mu0 = 0 (the mean error of the model is zero)
-    m = length(e);                          % number of runners of the group
-    mean_e = mean(e);                       % empirical mean
-    S = std(e);                             % empirical standard deviation (division by m-1)
-    t_obs = mean_e / (S / sqrt(m));         % observed T = (mean - mu0) / (S / sqrt(n))
-    t_crit = tinv(1 - alpha/2, m - 1);      % quantile t_{n-1, 1-alpha/2} of the Student distribution
+    % Student test on the mean (unknown variance)
+    m = length(e);                               % number of runners of the group
+    mean_e = mean(e);                            % empirical mean
+    S = std(e);                                  % empirical standard deviation (division by m-1)
+    t_obs = mean_e / (S / sqrt(m));              % observed T = (mean - mu0) / (S / sqrt(n))
+    t_crit = tinv(1 - alpha/2, m - 1);           % quantile t_{n-1, 1-alpha/2} of the Student distribution
     p_obs = 2 * (1 - tcdf(abs(t_obs), m - 1));   % two-sided p-value: Pr(|T| >= |t_obs|)
-    half_ci = t_crit * S / sqrt(m);         % confidence interval: mean +- t_crit * S / sqrt(n)
+    half_ci = t_crit * S / sqrt(m);              % confidence interval: mean +- t_crit * S / sqrt(n)
 
     n_group(g) = m;
     mean_err(g) = mean_e;
@@ -116,7 +114,7 @@ for g = 1:nG+1
     t_c(g) = t_crit;
     p_val(g) = p_obs;
     ci(g) = half_ci;
-    % Approach 1: H0 is rejected if |t_obs| > t_crit (approach 2, p_obs < alpha, gives the same answer)
+
     if abs(t_obs) > t_crit
         conclusion{g} = 'significant bias';
     else
