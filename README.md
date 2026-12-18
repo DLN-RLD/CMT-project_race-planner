@@ -6,7 +6,7 @@
 
 This repository is part of a semester project for the **ENG-270 (Computational Methods and Tools)** course taught at EPFL. Its purpose is to predict race finish times and determine the optimal pacing strategy for a given GPS track and runner profile, minimizing total race time while respecting both aerobic endurance limits and carbohydrate availability.
 
-### From Model to Code Implementation
+### Model to Code Implementation
 
 The program implements a three-layer semi-mechanistic bioenergetic model using a **hybrid MATLAB / C-MEX architecture** :
 
