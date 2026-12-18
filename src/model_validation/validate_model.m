@@ -1,26 +1,26 @@
 clear; clc; close all;
 
-% 1. Go to the project folder (two folders above this file)
-cd(fileparts(mfilename('fullpath')));   % we are now in: CMT-project_race-planner/src/model_validation
-cd ..                                   % we are now in: CMT-project_race-planner/src
-cd ..                                   % we are now in: CMT-project_race-planner (the project folder)
+% 1. Going to the project folder
+cd(fileparts(mfilename('fullpath'))); % now in: CMT-project_race-planner/src/model_validation
+cd ..
+cd ..
 addpath('src', 'bin');
-data_folder = 'data/validation';        % contains races.csv and gpx_files
+data_folder = 'data/validation'; % contains races.csv and gpx_files
 
 % 2. Parameters
-alpha = 0.05;            % significance level of the Student test (5 %)
-endurance_index = -5.4;  % Peronnet-Thibault index: -5 = very good endurance, -10 = low endurance
-Rin_h = 90;              % carbohydrate intake [g/h], the same for everyone (Jeukendrup: 60 to 90 g/h)
-Rmax_h = 90;             % maximal carbohydrate oxidation [g/h], as in run_model.m
-v_downhill_max = 0;      % 0 = no speed limit downhill, as in run_model.m
+alpha = 0.05; % significance level of the Student test (5 %)
+endurance_index = -5.4;
+Rin_h = 90; % carbohydrate intake [g/h], the same for everyone
+Rmax_h = 90; % maximal carbohydrate oxidation [g/h], as in run_model.m
+v_downhill_max = 0; % 0 = no speed limit downhill, as in run_model.m
 loading_level = 0;
 
-% Initial glycogen G0: same formula and same constants as compute_G0 in run_model.m (Rapoport, 2010)
-m_liver = 0.025;         % the liver represents 2.5 % of the body mass
-m_legs = 0.205;          % the leg muscles represent 20.5 % of the body mass
-rho_c = 4.0;             % energy contained in 1 g of carbohydrate [kcal/g]
-rho_l = 195.0 + loading_level * (360.0 - 195.0);   % energy stored in 1 kg of liver [kcal/kg]
-rho_m = 80.0 + loading_level * (144.0 - 80.0);     % energy stored in 1 kg of leg muscle [kcal/kg]
+% Initial glycogen G0: same formula and same constants as compute_G0 in run_model.m
+m_liver = 0.025;
+m_legs = 0.205;
+rho_c = 4.0;
+rho_l = 195.0 + loading_level * (360.0 - 195.0);
+rho_m = 80.0 + loading_level * (144.0 - 80.0);
 
 % Compile the C solver if the compiled file does not exist yet
 mex_file = ['bin/mex_solver.' mexext];
@@ -30,17 +30,17 @@ end
 
 % 3. Read the table of runners
 T = readtable([data_folder '/races.csv']);
-n = height(T);           % number of runners
-t_real = T.t_real_s;     % real times [s]
+n = height(T); % number of runners
+t_real = T.t_real_s; % real times [s]
 
 % 4. Loop over all runners: time prediction
-t_pred = zeros(n, 1);    % predicted times [s]
-limiting = strings(n, 1);  % limit that decides: "aerobic" or "glycogen"
+t_pred = zeros(n, 1); % predicted times [s]
+limiting = strings(n, 1); % limit that decides: "aerobic" or "glycogen"
 
 for i = 1:n
     % GPX file of the race of this runner
     gpxFile = [data_folder '/gpx_files/' T.race_id{i} '.gpx'];
-    gpx2table;                          % creates clean_table
+    gpx2table; % creates clean_table
     slopes = clean_table.slopes;
     distances = clean_table.distances;
 
@@ -53,7 +53,7 @@ for i = 1:n
     runner.Rmax_h = Rmax_h;
     runner.v_downhill_max = v_downhill_max;
 
-    % Run the model. Outputs: intensity, total time [s], final glycogen, profile of the race
+    % Run the model.
     [I_opt, t_tot, G_final, prof] = mex_solver(distances, slopes, runner);
     t_pred(i) = t_tot;
     limiting(i) = string(prof.limiting_factor);
