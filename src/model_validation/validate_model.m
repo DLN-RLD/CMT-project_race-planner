@@ -25,7 +25,7 @@ rho_m = 80.0 + loading_level * (144.0 - 80.0);     % energy stored in 1 kg of le
 % Compile the C solver if the compiled file does not exist yet
 mex_file = ['bin/mex_solver.' mexext];
 if exist(mex_file, 'file') == 0
-    mex -R2018a src/codeC/mex_solver.c src/codeC/model.c -Isrc/codeC -outdir bin
+    mex -R2018a src/mex_solver.c src/model.c -Isrc -outdir bin
 end
 
 % 3. Read the table of runners

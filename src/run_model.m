@@ -1,7 +1,7 @@
 addpath("bin");
 force_rebuild = false; % set to false once the C code is stable
 if force_rebuild || ~isfile(fullfile("bin", "mex_solver." + mexext))
-    mex -R2018a src/codeC/mex_solver.c src/codeC/model.c -Isrc/codeC -outdir bin
+    mex -R2018a src/mex_solver.c src/model.c -Isrc -outdir bin
 end
 
 % Course (from gpx2table)
